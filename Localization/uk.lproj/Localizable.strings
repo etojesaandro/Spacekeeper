@@ -1,6 +1,7 @@
 /* Made by Localization/strings.py from translations/uk.json. */
 
 "%@ failed after %@ s" = "%@: не вдалося за %@ с";
+"%@ freed" = "Звільнено: %@";
 "%@ has to be copied before upload and needs %@, but this iPhone has only %@ free" = "Перед вивантаженням %@ треба скопіювати, для цього потрібно %@, а на iPhone вільно лише %@";
 "%@ needs %@, but this iPhone has only %@ free" = "Для %@ потрібно %@, а на iPhone вільно лише %@";
 "%@ of %@" = "%@ з %@";
@@ -20,6 +21,7 @@
 "All items" = "Усі об’єкти";
 "All time" = "За весь час";
 "Asking the cloud" = "Запит до хмари";
+"Back" = "Назад";
 "Back in Photos" = "Знову у Фотографіях";
 "Backup" = "Комп’ютер";
 "Biggest first" = "Спершу великі";
@@ -35,6 +37,7 @@
 "Clouds" = "Хмари";
 "Clouds and accounts" = "Хмари й облікові записи";
 "Code for the computer" = "Код для комп’ютера";
+"Connect" = "Підключити";
 "Connect %@ first, with the account button at the top." = "Спершу під’єднайте «%@» кнопкою облікового запису вгорі.";
 "Connect Yandex Disk or Google Drive to keep originals there and bring them back." = "Під’єднайте Яндекс Диск або Google Диск, щоб зберігати там оригінали й повертати їх.";
 "Connect a Cloud" = "Під’єднати хмару";
@@ -42,6 +45,7 @@
 "Connect a cloud first, with the account button at the top." = "Спершу під’єднайте хмару кнопкою облікового запису вгорі.";
 "Connect this iPhone to the computer with a cable" = "Під’єднайте iPhone до комп’ютера кабелем";
 "Connecting to %@" = "З’єднання з %@";
+"Continue" = "Продовжити";
 "Copied" = "Скопійовано";
 "Copy" = "Копіювати";
 "Copy to %@" = "Копіювати в «%@»";
@@ -66,10 +70,12 @@
 "Free space in one go" = "Звільніть місце одним махом";
 "Free up" = "Звільнити";
 "Free up space,\nkeep every photo" = "Звільніть місце,\nзберігши кожне фото";
+"Get Started" = "Почати";
 "Getting ready" = "Підготовка";
 "Google Drive" = "Google Диск";
 "Google did not allow lasting access. Remove Spacekeeper from your Google account's connected apps and try again." = "Google не надав постійного доступу. Видаліть Spacekeeper з під’єднаних програм в обліковому записі Google і спробуйте знову.";
 "Google returned to an unexpected address" = "Google повернув на неочікувану адресу";
+"Hello" = "Привіт";
 "How it works" = "Як це працює";
 "Info" = "Інфо";
 "Items the computer holds" = "Об’єктів на комп’ютері";
@@ -84,6 +90,7 @@
 "Months" = "Місяці";
 "Move" = "Перемістити";
 "Move to %@" = "Перемістити в «%@»";
+"Move to the cloud" = "Перенесення в хмару";
 "Move, Copy and the Cloud tab use the cloud chosen here." = "Переміщення, копіювання і вкладка «Хмара» використовують вибрану тут хмару.";
 "Moved" = "Переміщено";
 "Moves and copies show up here while they run." = "Тут видно переміщення й копіювання, доки вони тривають.";
@@ -96,7 +103,6 @@
 "No preview" = "Немає перегляду";
 "No videos in this period." = "Немає відео за цей період.";
 "No, only in iCloud" = "Ні, лише в iCloud";
-"Not Now" = "Не зараз";
 "Not brought back; it returns as it was taken" = "Не повертаються: об’єкт повернеться таким, яким його знято";
 "Not everything was queued" = "Не все додано до черги";
 "Not restored: %@. Try again" = "Не відновлено: %@. Повторити";
@@ -114,9 +120,11 @@
 "Oldest first" = "Спершу старі";
 "On this iPhone" = "На цьому iPhone";
 "Only in iCloud" = "Лише в iCloud";
+"Only what you need" = "Лише потрібне";
 "Open Settings" = "Відкрити Параметри";
 "Or back up to a computer" = "Або копія на комп’ютер";
 "Order" = "Порядок";
+"Originals go to your own Yandex Disk or Google Drive. Nothing passes through anyone else." = "Оригінали потрапляють на ваш власний Яндекс Диск або Google Диск. Більше ніхто їх не отримує.";
 "Over the cable, to Windows, macOS or Linux, in folders by year and month." = "Кабелем, на Windows, macOS або Linux, за теками років і місяців.";
 "Photo" = "Фото";
 "Photos" = "Фото";
@@ -134,7 +142,9 @@
 "Select All" = "Вибрати всі";
 "Select Items" = "Виберіть об’єкти";
 "Sent. Waiting for the cloud to confirm" = "Надіслано. Чекаємо підтвердження хмари";
+"Set Up Later" = "Налаштувати пізніше";
 "Show" = "Показати";
+"Show only photos, only videos, or what is only in iCloud. Years and Months at the bottom group the library by time." = "Показуйте лише фото, лише відео або те, що є тільки в iCloud. «Роки» й «Місяці» внизу групують медіатеку за часом.";
 "Shows the transfers" = "Показує передавання";
 "Sign in to Yandex" = "Увійти в Яндекс";
 "Sign in with Google" = "Увійти через Google";
@@ -142,8 +152,10 @@
 "Signed in" = "Вхід виконано";
 "Size" = "Розмір";
 "Size sent" = "Надіслано даних";
+"Skip" = "Пропустити";
 "Smallest first" = "Спершу малі";
 "Sort and filter" = "Сортування й фільтр";
+"Sort by size or by date with the button at the top right of the Library." = "Сортуйте за розміром або за датою кнопкою у правому верхньому куті Медіатеки.";
 "Spacekeeper asks to see your photos next. It reads them on this iPhone only." = "Далі Spacekeeper попросить доступ до фото. Він читає їх лише на цьому iPhone.";
 "Spacekeeper needs to see your photos to show which ones take the most space." = "Spacekeeper потрібен доступ до фото, щоб показати, які займають найбільше місця.";
 "Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive." = "Spacekeeper бачить лише файли, які сам кладе в теку Spacekeeper на вашому Диску.";
@@ -151,6 +163,7 @@
 "Spacekeeper weighs every photo and video once; later it only looks at what is new." = "Spacekeeper один раз вимірює кожне фото й відео; далі дивиться лише нове.";
 "Start spacekeeper-backup on the computer" = "Запустіть spacekeeper-backup на комп’ютері";
 "Taken" = "Знято";
+"Tap Select, slide across pictures and tap Move. Each copy is checked before iOS asks to delete the original." = "Торкніться «Вибрати», проведіть пальцем по знімках і торкніться «Перемістити». Кожну копію перевіряють, перш ніж iOS запропонує видалити оригінал.";
 "Tap Select, then slide your finger across pictures to pick many at once." = "Торкніть «Вибрати» й проведіть пальцем по знімках, щоб вибрати багато одразу.";
 "Tap or slide across items" = "Торкніть або проведіть по об’єктах";
 "Tap to see why and try again" = "Торкніть, щоб побачити причину й повторити";
@@ -180,6 +193,8 @@
 "Yandex Disk" = "Яндекс Диск";
 "Years" = "Роки";
 "Yes" = "Так";
+"You can do it later with the account button at the top of each tab." = "Це можна зробити й пізніше — кнопкою акаунта вгорі кожної вкладки.";
+"Your photos stay yours" = "Ваші фото — лише ваші";
 "also on this iPhone" = "є й на цьому iPhone";
 "on its way to the cloud" = "вивантажується в хмару";
 "only in iCloud" = "лише в iCloud";

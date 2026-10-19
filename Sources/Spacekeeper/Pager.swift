@@ -328,6 +328,7 @@ struct ActionButton: View {
         Text(title)
           .font(.caption2.weight(.medium))
           .lineLimit(1)
+          .minimumScaleFactor(0.75)
       }
       .foregroundStyle(enabled ? tint : Color.secondary)
       .frame(maxWidth: .infinity, minHeight: 44)

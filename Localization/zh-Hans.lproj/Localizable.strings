@@ -1,6 +1,7 @@
 /* Made by Localization/strings.py from translations/zh-Hans.json. */
 
 "%@ failed after %@ s" = "%@ 在 %@ 秒后失败";
+"%@ freed" = "已释放 %@";
 "%@ has to be copied before upload and needs %@, but this iPhone has only %@ free" = "%@ 需要先复制才能上传，需要 %@，但这台 iPhone 仅剩 %@ 可用空间";
 "%@ needs %@, but this iPhone has only %@ free" = "%@ 需要 %@，但这台 iPhone 仅剩 %@ 可用空间";
 "%@ of %@" = "%@ / %@";
@@ -20,6 +21,7 @@
 "All items" = "所有项目";
 "All time" = "全部时间";
 "Asking the cloud" = "正在询问云端";
+"Back" = "返回";
 "Back in Photos" = "已回到照片";
 "Backup" = "电脑";
 "Biggest first" = "最大优先";
@@ -35,6 +37,7 @@
 "Clouds" = "云端";
 "Clouds and accounts" = "云端和账户";
 "Code for the computer" = "电脑使用的代码";
+"Connect" = "连接";
 "Connect %@ first, with the account button at the top." = "请先用顶部的账户按钮连接 %@。";
 "Connect Yandex Disk or Google Drive to keep originals there and bring them back." = "连接 Yandex Disk 或 Google 云端硬盘，即可在那里保存原件并取回。";
 "Connect a Cloud" = "连接云端";
@@ -42,6 +45,7 @@
 "Connect a cloud first, with the account button at the top." = "请先用顶部的账户按钮连接云端。";
 "Connect this iPhone to the computer with a cable" = "用数据线将这台 iPhone 连接到电脑";
 "Connecting to %@" = "正在连接 %@";
+"Continue" = "继续";
 "Copied" = "已复制";
 "Copy" = "复制";
 "Copy to %@" = "复制到 %@";
@@ -66,10 +70,12 @@
 "Free space in one go" = "一次释放空间";
 "Free up" = "释放";
 "Free up space,\nkeep every photo" = "释放空间，\n保留每张照片";
+"Get Started" = "开始使用";
 "Getting ready" = "正在准备";
 "Google Drive" = "Google 云端硬盘";
 "Google did not allow lasting access. Remove Spacekeeper from your Google account's connected apps and try again." = "Google 未允许长期访问。请从 Google 账户的已关联应用中移除 Spacekeeper，然后重试。";
 "Google returned to an unexpected address" = "Google 返回到了意外的地址";
+"Hello" = "你好";
 "How it works" = "使用方法";
 "Info" = "信息";
 "Items the computer holds" = "电脑上的项目";
@@ -84,6 +90,7 @@
 "Months" = "月";
 "Move" = "移动";
 "Move to %@" = "移到 %@";
+"Move to the cloud" = "移到云端";
 "Move, Copy and the Cloud tab use the cloud chosen here." = "移动、复制和“云端”标签页都使用此处选择的云端。";
 "Moved" = "已移动";
 "Moves and copies show up here while they run." = "进行中的移动和复制会显示在这里。";
@@ -96,7 +103,6 @@
 "No preview" = "无预览";
 "No videos in this period." = "此期间没有视频。";
 "No, only in iCloud" = "否，仅在 iCloud 中";
-"Not Now" = "以后";
 "Not brought back; it returns as it was taken" = "不会取回；将恢复为拍摄时的样子";
 "Not everything was queued" = "并非全部加入队列";
 "Not restored: %@. Try again" = "未恢复：%@。重试";
@@ -114,9 +120,11 @@
 "Oldest first" = "最早优先";
 "On this iPhone" = "在这台 iPhone 上";
 "Only in iCloud" = "仅在 iCloud 中";
+"Only what you need" = "只看需要的";
 "Open Settings" = "打开设置";
 "Or back up to a computer" = "或备份到电脑";
 "Order" = "排序";
+"Originals go to your own Yandex Disk or Google Drive. Nothing passes through anyone else." = "原件存放在你自己的 Yandex Disk 或 Google 云端硬盘中，不经过任何其他人。";
 "Over the cable, to Windows, macOS or Linux, in folders by year and month." = "通过数据线备份到 Windows、macOS 或 Linux，按年和月分文件夹。";
 "Photo" = "照片";
 "Photos" = "照片";
@@ -134,7 +142,9 @@
 "Select All" = "全选";
 "Select Items" = "选择项目";
 "Sent. Waiting for the cloud to confirm" = "已发送，等待云端确认";
+"Set Up Later" = "稍后设置";
 "Show" = "显示";
+"Show only photos, only videos, or what is only in iCloud. Years and Months at the bottom group the library by time." = "只显示照片、只显示视频，或仅在 iCloud 中的项目。底部的“年”和“月”按时间整理图库。";
 "Shows the transfers" = "显示传输";
 "Sign in to Yandex" = "登录 Yandex";
 "Sign in with Google" = "使用 Google 登录";
@@ -142,8 +152,10 @@
 "Signed in" = "已登录";
 "Size" = "大小";
 "Size sent" = "已发送大小";
+"Skip" = "跳过";
 "Smallest first" = "最小优先";
 "Sort and filter" = "排序和筛选";
+"Sort by size or by date with the button at the top right of the Library." = "用“图库”右上角的按钮按大小或日期排序。";
 "Spacekeeper asks to see your photos next. It reads them on this iPhone only." = "接下来 Spacekeeper 会请求访问你的照片。它只在这台 iPhone 上读取照片。";
 "Spacekeeper needs to see your photos to show which ones take the most space." = "Spacekeeper 需要访问你的照片，才能显示哪些占用空间最多。";
 "Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive." = "Spacekeeper 只能看到它放入你云端硬盘 Spacekeeper 文件夹中的文件。";
@@ -151,6 +163,7 @@
 "Spacekeeper weighs every photo and video once; later it only looks at what is new." = "Spacekeeper 只测量每张照片和每个视频一次，之后只查看新的内容。";
 "Start spacekeeper-backup on the computer" = "在电脑上启动 spacekeeper-backup";
 "Taken" = "拍摄于";
+"Tap Select, slide across pictures and tap Move. Each copy is checked before iOS asks to delete the original." = "轻点“选择”，在照片上滑动，然后轻点“移动”。每份副本都会先经过核对，iOS 才会请你删除原件。";
 "Tap Select, then slide your finger across pictures to pick many at once." = "轻点“选择”，然后用手指划过图片，即可一次选择多项。";
 "Tap or slide across items" = "轻点或划过项目";
 "Tap to see why and try again" = "轻点查看原因并重试";
@@ -180,6 +193,8 @@
 "Yandex Disk" = "Yandex Disk";
 "Years" = "年";
 "Yes" = "是";
+"You can do it later with the account button at the top of each tab." = "也可以稍后通过每个标签页顶部的账户按钮完成。";
+"Your photos stay yours" = "你的照片只属于你";
 "also on this iPhone" = "这台 iPhone 上也有";
 "on its way to the cloud" = "正在上传到云端";
 "only in iCloud" = "仅在 iCloud 中";

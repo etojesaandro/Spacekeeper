@@ -1,6 +1,7 @@
 /* Made by Localization/strings.py from translations/it.json. */
 
 "%@ failed after %@ s" = "%@ non riuscito dopo %@ s";
+"%@ freed" = "%@ liberati";
 "%@ has to be copied before upload and needs %@, but this iPhone has only %@ free" = "%@ va copiato prima del caricamento e richiede %@, ma su questo iPhone ci sono solo %@ liberi";
 "%@ needs %@, but this iPhone has only %@ free" = "%@ richiede %@, ma su questo iPhone ci sono solo %@ liberi";
 "%@ of %@" = "%@ di %@";
@@ -20,6 +21,7 @@
 "All items" = "Tutti gli elementi";
 "All time" = "Sempre";
 "Asking the cloud" = "Richiesta al cloud";
+"Back" = "Indietro";
 "Back in Photos" = "Di nuovo in Foto";
 "Backup" = "Computer";
 "Biggest first" = "Prima i più grandi";
@@ -35,6 +37,7 @@
 "Clouds" = "Cloud";
 "Clouds and accounts" = "Cloud e account";
 "Code for the computer" = "Codice per il computer";
+"Connect" = "Collega";
 "Connect %@ first, with the account button at the top." = "Prima collega %@ con il pulsante account in alto.";
 "Connect Yandex Disk or Google Drive to keep originals there and bring them back." = "Collega Yandex Disk o Google Drive per conservarvi gli originali e recuperarli.";
 "Connect a Cloud" = "Collega un cloud";
@@ -42,6 +45,7 @@
 "Connect a cloud first, with the account button at the top." = "Prima collega un cloud con il pulsante account in alto.";
 "Connect this iPhone to the computer with a cable" = "Collega questo iPhone al computer con un cavo";
 "Connecting to %@" = "Connessione a %@";
+"Continue" = "Continua";
 "Copied" = "Copiato";
 "Copy" = "Copia";
 "Copy to %@" = "Copia su %@";
@@ -66,10 +70,12 @@
 "Free space in one go" = "Libera spazio in un colpo";
 "Free up" = "Libera";
 "Free up space,\nkeep every photo" = "Libera spazio,\nconserva ogni foto";
+"Get Started" = "Inizia";
 "Getting ready" = "Preparazione";
 "Google Drive" = "Google Drive";
 "Google did not allow lasting access. Remove Spacekeeper from your Google account's connected apps and try again." = "Google non ha concesso un accesso duraturo. Rimuovi Spacekeeper dalle app collegate del tuo account Google e riprova.";
 "Google returned to an unexpected address" = "Google è tornato a un indirizzo inatteso";
+"Hello" = "Ciao";
 "How it works" = "Come funziona";
 "Info" = "Info";
 "Items the computer holds" = "Elementi sul computer";
@@ -84,6 +90,7 @@
 "Months" = "Mesi";
 "Move" = "Sposta";
 "Move to %@" = "Sposta su %@";
+"Move to the cloud" = "Sposta nel cloud";
 "Move, Copy and the Cloud tab use the cloud chosen here." = "Sposta, Copia e il pannello Cloud usano il cloud scelto qui.";
 "Moved" = "Spostato";
 "Moves and copies show up here while they run." = "Qui compaiono spostamenti e copie in corso.";
@@ -96,7 +103,6 @@
 "No preview" = "Nessuna anteprima";
 "No videos in this period." = "Nessun video in questo periodo.";
 "No, only in iCloud" = "No, solo su iCloud";
-"Not Now" = "Non ora";
 "Not brought back; it returns as it was taken" = "Non recuperate; torna com’era al momento dello scatto";
 "Not everything was queued" = "Non tutto è stato messo in coda";
 "Not restored: %@. Try again" = "Non recuperato: %@. Riprova";
@@ -114,9 +120,11 @@
 "Oldest first" = "Prima i più vecchi";
 "On this iPhone" = "Su questo iPhone";
 "Only in iCloud" = "Solo su iCloud";
+"Only what you need" = "Solo ciò che serve";
 "Open Settings" = "Apri Impostazioni";
 "Or back up to a computer" = "Oppure backup su un computer";
 "Order" = "Ordine";
+"Originals go to your own Yandex Disk or Google Drive. Nothing passes through anyone else." = "Gli originali vanno sul tuo Yandex Disk o Google Drive. Nessun altro li riceve.";
 "Over the cable, to Windows, macOS or Linux, in folders by year and month." = "Via cavo, su Windows, macOS o Linux, in cartelle per anno e mese.";
 "Photo" = "Foto";
 "Photos" = "Foto";
@@ -134,7 +142,9 @@
 "Select All" = "Seleziona tutto";
 "Select Items" = "Seleziona elementi";
 "Sent. Waiting for the cloud to confirm" = "Inviato. In attesa della conferma del cloud";
+"Set Up Later" = "Configura più tardi";
 "Show" = "Mostra";
+"Show only photos, only videos, or what is only in iCloud. Years and Months at the bottom group the library by time." = "Mostra solo foto, solo video o ciò che è solo su iCloud. Anni e Mesi, in basso, raggruppano la libreria per periodo.";
 "Shows the transfers" = "Mostra i trasferimenti";
 "Sign in to Yandex" = "Accedi a Yandex";
 "Sign in with Google" = "Accedi con Google";
@@ -142,8 +152,10 @@
 "Signed in" = "Accesso eseguito";
 "Size" = "Dimensione";
 "Size sent" = "Dimensione inviata";
+"Skip" = "Salta";
 "Smallest first" = "Prima i più piccoli";
 "Sort and filter" = "Ordina e filtra";
+"Sort by size or by date with the button at the top right of the Library." = "Ordina per dimensione o per data con il pulsante in alto a destra della Libreria.";
 "Spacekeeper asks to see your photos next. It reads them on this iPhone only." = "Ora Spacekeeper chiede di vedere le tue foto. Le legge solo su questo iPhone.";
 "Spacekeeper needs to see your photos to show which ones take the most space." = "Spacekeeper deve vedere le tue foto per mostrare quali occupano più spazio.";
 "Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive." = "Spacekeeper vede solo i file che mette nella cartella Spacekeeper del tuo Drive.";
@@ -151,6 +163,7 @@
 "Spacekeeper weighs every photo and video once; later it only looks at what is new." = "Spacekeeper misura ogni foto e video una volta; poi guarda solo le novità.";
 "Start spacekeeper-backup on the computer" = "Avvia spacekeeper-backup sul computer";
 "Taken" = "Scattata";
+"Tap Select, slide across pictures and tap Move. Each copy is checked before iOS asks to delete the original." = "Tocca Seleziona, scorri sulle immagini e tocca Sposta. Ogni copia viene verificata prima che iOS chieda di eliminare l’originale.";
 "Tap Select, then slide your finger across pictures to pick many at once." = "Tocca Seleziona, poi fai scorrere il dito sulle immagini per sceglierne molte insieme.";
 "Tap or slide across items" = "Tocca o scorri sugli elementi";
 "Tap to see why and try again" = "Tocca per vedere il motivo e riprovare";
@@ -180,6 +193,8 @@
 "Yandex Disk" = "Yandex Disk";
 "Years" = "Anni";
 "Yes" = "Sì";
+"You can do it later with the account button at the top of each tab." = "Puoi farlo anche dopo con il pulsante dell’account in alto in ogni pannello.";
+"Your photos stay yours" = "Le tue foto restano tue";
 "also on this iPhone" = "anche su questo iPhone";
 "on its way to the cloud" = "in caricamento sul cloud";
 "only in iCloud" = "solo su iCloud";

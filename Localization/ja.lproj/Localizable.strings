@@ -1,6 +1,7 @@
 /* Made by Localization/strings.py from translations/ja.json. */
 
 "%@ failed after %@ s" = "%@ は %@ 秒後に失敗しました";
+"%@ freed" = "%@ 解放";
 "%@ has to be copied before upload and needs %@, but this iPhone has only %@ free" = "%@ はアップロード前にコピーが必要で %@ 必要ですが、この iPhone の空きは %@ だけです";
 "%@ needs %@, but this iPhone has only %@ free" = "%@ には %@ 必要ですが、この iPhone の空きは %@ だけです";
 "%@ of %@" = "%@ / %@";
@@ -20,6 +21,7 @@
 "All items" = "すべての項目";
 "All time" = "全期間";
 "Asking the cloud" = "クラウドに問い合わせ中";
+"Back" = "戻る";
 "Back in Photos" = "写真に戻りました";
 "Backup" = "コンピュータ";
 "Biggest first" = "大きい順";
@@ -35,6 +37,7 @@
 "Clouds" = "クラウド";
 "Clouds and accounts" = "クラウドとアカウント";
 "Code for the computer" = "コンピュータ用コード";
+"Connect" = "接続";
 "Connect %@ first, with the account button at the top." = "まず上部のアカウントボタンで %@ に接続してください。";
 "Connect Yandex Disk or Google Drive to keep originals there and bring them back." = "Yandex Disk か Google ドライブに接続すると、オリジナルを保存して取り戻せます。";
 "Connect a Cloud" = "クラウドに接続";
@@ -42,6 +45,7 @@
 "Connect a cloud first, with the account button at the top." = "まず上部のアカウントボタンでクラウドに接続してください。";
 "Connect this iPhone to the computer with a cable" = "この iPhone をケーブルでコンピュータに接続";
 "Connecting to %@" = "%@ に接続中";
+"Continue" = "続ける";
 "Copied" = "コピーしました";
 "Copy" = "コピー";
 "Copy to %@" = "%@ にコピー";
@@ -66,10 +70,12 @@
 "Free space in one go" = "まとめて空き容量を作る";
 "Free up" = "解放";
 "Free up space,\nkeep every photo" = "容量を空けて、\nすべての写真を残す";
+"Get Started" = "はじめる";
 "Getting ready" = "準備中";
 "Google Drive" = "Google ドライブ";
 "Google did not allow lasting access. Remove Spacekeeper from your Google account's connected apps and try again." = "Google が継続的なアクセスを許可しませんでした。Google アカウントの接続済みアプリから Spacekeeper を削除して、もう一度お試しください。";
 "Google returned to an unexpected address" = "Google が予期しないアドレスに戻りました";
+"Hello" = "こんにちは";
 "How it works" = "使い方";
 "Info" = "情報";
 "Items the computer holds" = "コンピュータ上の項目";
@@ -84,6 +90,7 @@
 "Months" = "月";
 "Move" = "移動";
 "Move to %@" = "%@ に移動";
+"Move to the cloud" = "クラウドへ移動";
 "Move, Copy and the Cloud tab use the cloud chosen here." = "移動、コピー、「クラウド」タブは、ここで選んだクラウドを使います。";
 "Moved" = "移動しました";
 "Moves and copies show up here while they run." = "実行中の移動とコピーがここに表示されます。";
@@ -96,7 +103,6 @@
 "No preview" = "プレビューなし";
 "No videos in this period." = "この期間のビデオはありません。";
 "No, only in iCloud" = "いいえ、iCloud のみ";
-"Not Now" = "今はしない";
 "Not brought back; it returns as it was taken" = "取り戻されません。撮影時の状態で戻ります";
 "Not everything was queued" = "一部がキューに追加されませんでした";
 "Not restored: %@. Try again" = "復元できませんでした：%@。もう一度";
@@ -114,9 +120,11 @@
 "Oldest first" = "古い順";
 "On this iPhone" = "この iPhone 上";
 "Only in iCloud" = "iCloud のみ";
+"Only what you need" = "必要なものだけ";
 "Open Settings" = "設定を開く";
 "Or back up to a computer" = "またはコンピュータにバックアップ";
 "Order" = "並び順";
+"Originals go to your own Yandex Disk or Google Drive. Nothing passes through anyone else." = "オリジナルはあなた自身の Yandex Disk または Google ドライブに保存され、ほかの誰にも渡りません。";
 "Over the cable, to Windows, macOS or Linux, in folders by year and month." = "ケーブルで Windows、macOS、Linux へ。年と月のフォルダに保存。";
 "Photo" = "写真";
 "Photos" = "写真";
@@ -134,7 +142,9 @@
 "Select All" = "すべてを選択";
 "Select Items" = "項目を選択";
 "Sent. Waiting for the cloud to confirm" = "送信しました。クラウドの確認を待っています";
+"Set Up Later" = "あとで設定";
 "Show" = "表示";
+"Show only photos, only videos, or what is only in iCloud. Years and Months at the bottom group the library by time." = "写真だけ、ビデオだけ、または iCloud にだけあるものを表示できます。下部の「年」と「月」でライブラリを期間ごとにまとめます。";
 "Shows the transfers" = "転送を表示します";
 "Sign in to Yandex" = "Yandex にサインイン";
 "Sign in with Google" = "Google でサインイン";
@@ -142,8 +152,10 @@
 "Signed in" = "サインイン済み";
 "Size" = "サイズ";
 "Size sent" = "送信サイズ";
+"Skip" = "スキップ";
 "Smallest first" = "小さい順";
 "Sort and filter" = "並べ替えとフィルタ";
+"Sort by size or by date with the button at the top right of the Library." = "ライブラリ右上のボタンで、サイズ順または日付順に並べ替えられます。";
 "Spacekeeper asks to see your photos next. It reads them on this iPhone only." = "次に Spacekeeper が写真へのアクセスを求めます。写真はこの iPhone 上でのみ読み取ります。";
 "Spacekeeper needs to see your photos to show which ones take the most space." = "容量を最も使っている写真を表示するには、Spacekeeper が写真にアクセスする必要があります。";
 "Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive." = "Spacekeeper が見られるのは、ドライブの Spacekeeper フォルダに自分で入れたファイルだけです。";
@@ -151,6 +163,7 @@
 "Spacekeeper weighs every photo and video once; later it only looks at what is new." = "Spacekeeper は写真とビデオのサイズを一度だけ測り、その後は新しいものだけを確認します。";
 "Start spacekeeper-backup on the computer" = "コンピュータで spacekeeper-backup を起動";
 "Taken" = "撮影日";
+"Tap Select, slide across pictures and tap Move. Each copy is checked before iOS asks to delete the original." = "「選択」をタップし、写真の上をなぞって「移動」をタップします。iOS がオリジナルの削除を確認する前に、すべてのコピーが照合されます。";
 "Tap Select, then slide your finger across pictures to pick many at once." = "「選択」をタップして写真の上を指でなぞると、まとめて選べます。";
 "Tap or slide across items" = "項目をタップするかなぞってください";
 "Tap to see why and try again" = "タップして理由を確認し、再試行";
@@ -180,6 +193,8 @@
 "Yandex Disk" = "Yandex Disk";
 "Years" = "年";
 "Yes" = "はい";
+"You can do it later with the account button at the top of each tab." = "あとで各タブ上部のアカウントボタンから設定することもできます。";
+"Your photos stay yours" = "あなたの写真はあなたのもの";
 "also on this iPhone" = "この iPhone にもあります";
 "on its way to the cloud" = "クラウドにアップロード中";
 "only in iCloud" = "iCloud のみ";
