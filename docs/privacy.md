@@ -5,59 +5,122 @@ permalink: /privacy/
 
 # Spacekeeper privacy policy
 
-*Last updated: 19 October 2026*
+*Last updated: 29 December 2026*
 
-Spacekeeper is made to keep your photos yours. In short: **the developer
-collects nothing.** Your photos are read on your iPhone and go only to the
-cloud account or the computer you choose.
+Spacekeeper is an iPhone utility for keeping photos and videos on the user's
+own storage. The developer, etojesaandro, has no servers that receive photos,
+videos, Google Drive files, or Yandex Disk files. The developer does not collect
+this content: files go directly from the iPhone to the destination the user
+chooses.
 
-## What the app reads, and where it stays
+## Data Spacekeeper processes and why
 
-- **Your photo library.** With your permission, Spacekeeper reads your photos
-  and videos on the iPhone to show their sizes and to copy the ones you choose.
-  This happens on the device. Nothing about your library is sent to the
-  developer or to anyone else.
-- **What it remembers.** A list of item sizes and the items on their way to
-  your cloud are kept in the app's own storage on your iPhone, so it does not
-  have to measure everything again. Deleting the app deletes them.
-- **Sign-ins.** When you connect Yandex Disk or Google Drive, the access token
-  the service issues is kept in the iOS keychain on your iPhone. It is sent only
-  to that service. You can sign out in the app at any time, and withdraw access
-  in your Yandex or Google account settings.
+- **Photos, videos, and library metadata.** With the user's permission,
+  Spacekeeper reads the iPhone photo library through PhotoKit. It processes
+  local file sizes, filenames, item types, dates, and photo-library item
+  identifiers to display the library, sort it, and prepare the items the user
+  selects. Local items are measured without downloading iCloud-only originals.
+  When the user explicitly uploads an item that is only in iCloud, PhotoKit
+  downloads it to the iPhone for that upload. MD5 checksums are calculated on
+  the device to check that a cloud copy matches.
+- **Cloud file metadata and previews.** When the user opens Cloud, Spacekeeper
+  reads the listing of its folder in the selected cloud. Depending on the
+  provider, this includes file and folder names, provider file identifiers,
+  sizes, checksums, dates, and preview or thumbnail links. Spacekeeper uses
+  these to display folders and previews, to check uploaded copies, and to
+  restore files the user selects.
+- **OAuth credentials.** Yandex access tokens and the Google refresh token are
+  stored in the iOS Keychain on the device (`ThisDeviceOnly`). Tokens are sent
+  only to their own provider or to Google/Yandex token endpoints as needed for
+  authentication. A token is never sent to the developer.
 
-## Your clouds
+## Google Drive data
 
-Files you move or copy go directly from your iPhone to your own Yandex Disk or
-Google Drive account. The developer has no access to them. The privacy policy
-of Yandex or Google applies to what their services store.
+Spacekeeper requests only the Google OAuth scope `drive.file`. It uses this
+access only when the user connects Google Drive and chooses to copy or move
+photos or videos to it, browse the Spacekeeper folders it created, or restore
+files from them. It creates and uploads files and folders in the user's Drive,
+reads metadata and previews for the files it keeps, and downloads files when
+the user taps Restore. It does not ask for access to all of the user's Drive.
 
-On Google Drive, Spacekeeper asks only for access to the files it creates
-itself (the `drive.file` permission). It cannot see anything else in your
-Drive. Spacekeeper's use and transfer of information received from Google APIs
-adheres to the
+File content is transferred directly between the iPhone and Google. The
+developer does not receive a copy, cannot read the files in the user's account,
+and does not use Google user data for advertising, profiling, analytics, or
+selling data. Human reviewers working for the developer do not read or inspect
+Google user data. Spacekeeper does not use Google user data to train machine
+learning models and does not generate AI content.
+
+The use of information received from Google APIs will adhere to the
 [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
 including the Limited Use requirements.
 
+## Storage, sharing, and retention on the device
+
+- **Uploads and downloads.** Files prepared for upload are stored temporarily
+  in the app's private application-support folder and deleted after the cloud
+  copy is verified or the transfer is cancelled. Downloaded files used for
+  restore pass through a temporary folder and are removed after use. Upload
+  state is stored in a local manifest so interrupted transfers can resume.
+- **Library cache.** A local cache stores item identifiers, names, sizes, and
+  dates so the next library reading is faster. It stays in the app's private
+  storage on the iPhone. Removing the app removes this cache and other files in
+  its app container.
+- **OAuth tokens.** Tokens stay in the Keychain and are not included in the
+  developer's infrastructure because there is no developer server. Use
+  **Sign out** to remove local credentials. For Google, signing out also asks
+  Google to revoke the refresh token. Uninstalling alone may not remove
+  Keychain entries, so signing out is the recommended way to remove access.
+- **In the clouds.** Files uploaded to Yandex Disk or Google Drive stay in the
+  user's own cloud account until the user deletes them there. Their respective
+  providers' privacy policies apply to that storage.
+
+Apart from the user-selected cloud providers and the user's own computer
+during cable backup, Spacekeeper does not share user content or personal data
+with third parties. It contains no advertising, analytics, or crash-reporting
+SDKs and does not track users.
+
+## Deletion, verification, and control
+
+Before Spacekeeper treats a move as safe, it compares the cloud-reported size
+and MD5 checksum with the files prepared on the device. Originals are removed
+from the iPhone only after every required part has been verified and only
+after iOS shows its own confirmation dialog. Deleted originals remain in
+**Recently Deleted**, where Apple controls their final deletion and the return
+of storage space.
+
+The user can disconnect at any time:
+- in Spacekeeper, open **Clouds** (the account button at the top) and choose
+  **Sign out** for the provider;
+- for Google, also review or revoke access in
+  [Google Account connections](https://myaccount.google.com/connections);
+- for Yandex, review and revoke access in the user's Yandex ID data-access
+  settings. Yandex tokens also expire according to the permissions granted.
+
 ## Backup to a computer
 
-The backup to a computer works only over the cable, only while the Backup
-screen is open, and only for a computer that knows the code shown on it.
-Nothing is reachable over a network.
+Cable backup works only while the Backup screen is open and only for a computer
+that presents the code shown on that screen. The computer receives copies over
+Apple's cable connection, and backup files are written to the folder chosen on
+the computer. Nothing is exposed as a network service on other networks.
 
 ## What the developer does not do
 
-- No accounts with the developer, no analytics, no crash reporting services,
-  no advertising and no tracking.
-- No selling or sharing of any data, because none is collected.
+- No developer account or registration is required.
+- No analytics, advertising, tracking, or third-party crash reporting.
+- No selling, renting, or sharing user content with data brokers.
+- No use of photos or Google data to train AI models or generate intimate or
+  other AI imagery.
 
-If this ever changes, for example if the app starts showing ads, this policy
-will say so beforehand and the App Store listing will be updated.
+If these practices ever change, this policy will be updated before the change
+and the App Store privacy information will be updated to match.
 
 ## Children
 
-Spacekeeper is not directed at children and collects no data from anyone.
+Spacekeeper is not directed at children and the developer does not knowingly
+collect personal information from anyone.
 
 ## Contact
 
-Questions about privacy: open an issue at
+Privacy questions and deletion or access requests can be sent to
+**ioffload1204@gmail.com**, or posted at
 [github.com/etojesaandro/Spacekeeper/issues](https://github.com/etojesaandro/Spacekeeper/issues).
