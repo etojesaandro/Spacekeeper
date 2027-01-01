@@ -208,7 +208,7 @@ struct GridCell: View {
         .allowsHitTesting(false)
       }
       .overlay(alignment: .bottomLeading) {
-        Text(item.bytes().formatted(.byteCount(style: .file)))
+        Text(item.sizeLabel())
           .font(.caption2.weight(.semibold).monospacedDigit())
           .foregroundStyle(.white)
           .lineLimit(1)
@@ -270,7 +270,7 @@ struct GridCell: View {
         Duration.seconds(item.seconds.rounded()).formatted(.units(allowed: [.minutes, .seconds]))
       )
     }
-    parts.append(item.bytes().formatted(.byteCount(style: .file)))
+    parts.append(item.sizeLabel())
     parts.append(item.created.formatted(date: .long, time: .omitted))
     if item.onDevice() == 0 {
       parts.append(String(localized: "only in iCloud"))
@@ -279,5 +279,13 @@ struct GridCell: View {
       parts.append(String(localized: "on its way to the cloud"))
     }
     return parts.joined(separator: ", ")
+  }
+}
+
+extension MediaItem {
+  func sizeLabel() -> String {
+    sizeKnown()
+      ? bytes().formatted(.byteCount(style: .file))
+      : String(localized: "Size unknown")
   }
 }

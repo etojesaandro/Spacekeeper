@@ -38,6 +38,32 @@ struct RememberedItemsTests {
     #expect(back == ["a": kept[0], "b": kept[1]])
   }
 
+  @Test("remembers an unknown full size and reads older items as measured")
+  func sizeKnowledge() throws {
+    let unknown = MediaItem(
+      id: "cloud",
+      name: "CLOUD.HEIC",
+      video: false,
+      seconds: 0,
+      created: .distantPast,
+      modified: .distantPast,
+      size: 0,
+      local: 0,
+      sizeKnown: false
+    )
+    let encoded = try JSONEncoder().encode(unknown)
+    let restored = try JSONDecoder().decode(MediaItem.self, from: encoded)
+    #expect(!restored.sizeKnown())
+
+    var fields = try #require(
+      try JSONSerialization.jsonObject(with: encoded) as? [String: Any]
+    )
+    fields.removeValue(forKey: "sizeKnown")
+    let legacy = try JSONSerialization.data(withJSONObject: fields)
+    let older = try JSONDecoder().decode(MediaItem.self, from: legacy)
+    #expect(older.sizeKnown())
+  }
+
   @Test("still match the modification time they were kept with")
   func modificationSurvives() throws {
     let file = place()

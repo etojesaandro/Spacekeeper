@@ -97,7 +97,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         sends: 3,
         say: say
       ),
-      staging: Staging(store: home.appendingPathComponent("files")),
+      staging: Staging(
+        store: home.appendingPathComponent("files"),
+        folder: { UploadFolderSetting.folder() }
+      ),
       bin: PhotoBin(),
       choice: choice,
       survey: survey,

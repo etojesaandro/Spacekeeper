@@ -78,15 +78,14 @@ public actor Outbox {
   /// The sending of a file ended with the cloud's answer.
   public func landed(_ name: String, status: Int) async {
     switch status {
-    // Yandex Disk answers 201 or 202; Google Drive 200 when a file is replaced, else 201.
     case 200, 201, 202:
       mark(name) { $0.leg == .staged || $0.leg == .sent ? $0.on(.delivered) : $0 }
     case 413:
-      mark(name) { $0.on(.failed("Yandex Disk refused it as too large for this account")) }
+      mark(name) { $0.on(.failed("The cloud refused it as too large for this account")) }
     case 507:
-      mark(name) { $0.on(.failed("Yandex Disk has no room left for it")) }
+      mark(name) { $0.on(.failed("The cloud has no room left for it")) }
     default:
-      returned(name, reason: "Yandex Disk answered the upload with HTTP \(status)")
+      returned(name, reason: "The cloud answered the upload with HTTP \(status)")
     }
     say("\(name): sending ended with HTTP \(status)")
     await settle(name)

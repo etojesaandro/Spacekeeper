@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The tour of the first launch, page by page as in the iPhone's own setup: a greeting,
-/// what the app does, a cloud to connect, previews of sorting, filtering and moving,
-/// and why Photos is asked for next.
+/// what the app does, a cloud to connect, previews of sorting, filtering, Keep or Kick
+/// and moving, and why Photos is asked for next.
 struct Tour: View {
   private let clouds: Clouds
   private let accounts: () -> AccountSheet
@@ -97,7 +97,7 @@ struct Tour: View {
       ) {
         VStack(alignment: .leading, spacing: 22) {
           Point(symbol: "arrow.down.circle", title: "Biggest first",
-                text: "Every photo and video with its size, the largest at the top.")
+                text: "Sizes of files on this iPhone, largest at the top.")
           Point(symbol: "checkmark.icloud", title: "Checked before deleting",
                 text: "A copy on Yandex Disk or Google Drive is compared with the original first.")
           Point(symbol: "desktopcomputer", title: "Or back up to a computer",
@@ -138,6 +138,13 @@ struct Tour: View {
         text: "Show only photos, only videos, or what is only in iCloud. Years and Months at the bottom group the library by time."
       ) {
         FilteringPreview()
+      }
+    case .keepOrKick:
+      TourPage(
+        title: "Keep or Kick",
+        text: "Review a year, a month, or the whole library one item at a time. Swipe left to keep it, right to mark it for deletion. You review the whole choice before iOS deletes anything."
+      ) {
+        KeepOrKickPreview()
       }
     case .moving:
       TourPage(
@@ -207,6 +214,7 @@ private enum Step: Int, CaseIterable, Hashable {
   case cloud
   case sorting
   case filtering
+  case keepOrKick
   case moving
   case photos
 
@@ -220,7 +228,7 @@ private enum Step: Int, CaseIterable, Hashable {
 
   /// Whether the page only shows how the app is used, and may be skipped.
   func preview() -> Bool {
-    self == .sorting || self == .filtering || self == .moving
+    self == .sorting || self == .filtering || self == .keepOrKick || self == .moving
   }
 }
 
@@ -641,5 +649,67 @@ private struct MovingPreview: View {
     case .moved:
       return String(localized: "\(size) freed")
     }
+  }
+}
+
+
+/// A sample card swiped left to keep and right to kick, with both directions labelled.
+private struct KeepOrKickPreview: View {
+  @ViewState private var phase = 0
+  private let sample = Samples().nine()[1]
+
+  var body: some View {
+    VStack(spacing: 20) {
+      ZStack {
+        RoundedRectangle(cornerRadius: 22, style: .continuous)
+          .fill(
+            LinearGradient(
+              colors: [
+                Color(hue: sample.hue, saturation: 0.45, brightness: 0.95),
+                Color(hue: sample.hue, saturation: 0.7, brightness: 0.7),
+              ],
+              startPoint: .topLeading,
+              endPoint: .bottomTrailing
+            )
+          )
+          .frame(width: 210, height: 270)
+          .overlay {
+            Image(systemName: sample.symbol)
+              .font(.system(size: 54))
+              .foregroundStyle(.white.opacity(0.9))
+          }
+          .overlay(alignment: .topLeading) {
+            previewMark(title: "Keep", symbol: "heart.fill", color: .green, shown: phase == 1)
+          }
+          .overlay(alignment: .topTrailing) {
+            previewMark(title: "Kick", symbol: "trash.fill", color: .red, shown: phase == 3)
+          }
+          .offset(x: phase == 1 ? -65 : phase == 3 ? 65 : 0)
+          .rotationEffect(.degrees(phase == 1 ? -5 : phase == 3 ? 5 : 0))
+      }
+      .frame(width: 310, height: 290)
+      HStack(spacing: 28) {
+        Label("Keep", systemImage: "arrow.left")
+          .foregroundStyle(.green)
+        Label("Kick", systemImage: "arrow.right")
+          .foregroundStyle(.red)
+      }
+      .font(.subheadline.weight(.semibold))
+    }
+    .accessibilityHidden(true)
+    .modifier(Rhythm(beat: .seconds(1.3)) {
+      phase = (phase + 1) % 4
+    })
+  }
+
+  private func previewMark(title: LocalizedStringKey, symbol: String, color: Color, shown: Bool) -> some View {
+    Label(title, systemImage: symbol)
+      .font(.subheadline.weight(.bold))
+      .foregroundStyle(.white)
+      .padding(.horizontal, 10)
+      .padding(.vertical, 7)
+      .background(color, in: Capsule())
+      .padding(10)
+      .opacity(shown ? 1 : 0)
   }
 }

@@ -144,7 +144,7 @@ final class Uploads {
     do {
       let gone = try await bin.delete(items)
       survey.forget(gone)
-      let size = gone.reduce(0) { $0 + $1.bytes() }.formatted(.byteCount(style: .file))
+      let size = totalSize(of: gone)
       let left = items.count - gone.count
       log.notice("deleted \(gone.count) items without a copy, left \(left)")
       let title = gone.isEmpty ? String(localized: "Nothing was deleted") : String(localized: "Deleted")
@@ -198,7 +198,7 @@ final class Uploads {
       survey.forget(gone.map { $0.original() })
       await look()
       var lines: [String] = []
-      let size = gone.reduce(0) { $0 + $1.bytes() }.formatted(.byteCount(style: .file))
+      let size = consignmentSize(of: gone)
       if gone.count == 1 {
         lines.append(
           String(
@@ -258,6 +258,16 @@ final class Uploads {
   /// Puts a result away once the user has read it.
   func acknowledge() {
     stage = .idle
+  }
+
+  private func consignmentSize(of items: [Consignment]) -> String {
+    items.reduce(0) { $0 + $1.bytes() }.formatted(.byteCount(style: .file))
+  }
+
+  private func totalSize(of items: [MediaItem]) -> String {
+    items.allSatisfy { $0.sizeKnown() }
+      ? items.reduce(0) { $0 + $1.bytes() }.formatted(.byteCount(style: .file))
+      : String(localized: "Size unknown")
   }
 
   /// The name of the cloud items go to.
@@ -344,7 +354,7 @@ final class Uploads {
     guard !copied.isEmpty, travelling().isEmpty, case .idle = stage else {
       return false
     }
-    let size = copied.reduce(0) { $0 + $1.bytes() }.formatted(.byteCount(style: .file))
+    let size = consignmentSize(of: copied)
     stage = .told(
       title: String(localized: "Copied"),
       text: copied.count == 1

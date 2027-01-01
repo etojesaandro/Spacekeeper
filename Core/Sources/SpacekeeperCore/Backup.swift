@@ -51,7 +51,7 @@ public struct Backup: Sendable {
         held.append(item)
         continue
       }
-      if reach == .device, item.onDevice() < item.bytes() {
+      if reach == .device, !item.sizeKnown() || item.onDevice() < item.bytes() {
         away += 1
         continue
       }

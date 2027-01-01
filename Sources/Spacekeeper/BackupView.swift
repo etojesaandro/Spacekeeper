@@ -64,12 +64,7 @@ struct BackupTab: View {
                 await cable.free()
               }
             } label: {
-              Label(
-                String(
-                  localized: "Delete \(cable.held.count) items from iPhone · free \(cable.held.reduce(0) { $0 + $1.bytes() }.formatted(.byteCount(style: .file)))"
-                ),
-                systemImage: "trash"
-              )
+              Label(deletionTitle, systemImage: "trash")
             }
           } footer: {
             Text("The computer checked every file it holds. To keep them here as well, do nothing.")
@@ -95,6 +90,14 @@ struct BackupTab: View {
         cable.close()
       }
     }
+  }
+
+  private var deletionTitle: String {
+    if cable.held.allSatisfy({ $0.sizeKnown() }) {
+      let free = cable.held.reduce(0) { $0 + $1.onDevice() }.formatted(.byteCount(style: .file))
+      return String(localized: "Delete \(cable.held.count) items from iPhone · free \(free)")
+    }
+    return String(localized: "Delete \(cable.held.count) items")
   }
 
   /// The code in two groups of three, as it is easier to read out.

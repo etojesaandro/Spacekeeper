@@ -196,6 +196,28 @@ struct GoogleDriveTests {
     #expect(door.url.absoluteString.contains("upload_id="))
   }
 
+  @Test("keeps files of two iPhones in separate folders below Spacekeeper")
+  func twoIPhones() async throws {
+    let google = FakeGoogle()
+    let source = try file("hello")
+    defer { try? FileManager.default.removeItem(at: source) }
+    let taken = Date(timeIntervalSince1970: 1_741_600_072)
+    let relative = Placement(taken: taken, id: "B504FF1B", zone: .current).path(for: "a.HEIC")
+    let first = UploadFolder(name: "iPhone Мама").path(relative)
+    let second = UploadFolder(name: "iPhone Папа").path(relative)
+
+    let print = try await drive(google).kept(source, as: first)
+    _ = try await drive(google).kept(source, as: second)
+
+    let top = try await drive(google).shelf("")
+    #expect(top.folders() == ["iPhone Мама", "iPhone Папа"])
+    #expect(google.tree().count == 8)
+    #expect(google.tree().contains(first))
+    #expect(google.tree().contains(second))
+    #expect(try await drive(google).shelved(first) == [print])
+    #expect(try await drive(google).shelved(second) == [print])
+  }
+
   @Test("keeps a file and reports the fingerprint Drive records")
   func kept() async throws {
     let google = FakeGoogle()

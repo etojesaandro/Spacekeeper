@@ -109,6 +109,7 @@ struct LibraryBrowser: View {
   @ViewState private var selecting = false
   @ViewState private var chosen: Set<String> = []
   @ViewState private var viewing: [Viewing] = []
+  @ViewState private var triage: [MediaItem] = []
   @ViewState private var asking: [Deed] = []
 
   /// - Parameters:
@@ -161,6 +162,13 @@ struct LibraryBrowser: View {
           ToolbarItemGroup(placement: .topBarTrailing) {
             arrangement
             if view == .all || period != .always {
+              Button {
+                triage = reviewable
+              } label: {
+                Label("Keep or Kick", systemImage: "arrow.left.and.right")
+              }
+              .labelStyle(.iconOnly)
+              .disabled(reviewable.isEmpty || preparing)
               Button("Select") {
                 selecting = true
               }
@@ -179,6 +187,7 @@ struct LibraryBrowser: View {
           SelectionBar(
             count: chosen.count,
             bytes: marked.reduce(0) { $0 + $1.bytes() },
+            allSizesKnown: marked.allSatisfy { $0.sizeKnown() },
             cloud: clouds.name
           ) { deed in
             if deed == .copy {
@@ -218,6 +227,17 @@ struct LibraryBrowser: View {
           ) { deed, item in
             act(deed, [item])
           }
+        }
+      }
+      .fullScreenCover(
+        isPresented: Binding(get: { !triage.isEmpty }, set: { _ in triage = [] })
+      ) {
+        KeepOrKickView(items: triage, title: title, uploads: uploads) { items in
+          guard !preparing, !items.contains(where: { away.contains($0.id) }) else {
+            return false
+          }
+          act(.delete, items)
+          return true
         }
       }
       .task(id: Arrangement(
@@ -285,11 +305,18 @@ struct LibraryBrowser: View {
   private var summary: some View {
     VStack(alignment: .leading, spacing: 10) {
       VStack(alignment: .leading, spacing: 2) {
-        Text(verbatim: "\(String(localized: "\(listed.count) items")) · \(size(listed.reduce(0) { $0 + $1.bytes() }))")
+        Text(verbatim: summaryTitle)
           .font(.subheadline.weight(.semibold))
-        let away = listed.reduce(0) { $0 + ($1.bytes() - $1.onDevice()) }
+        let away = listed.reduce(0) {
+          $0 + ($1.sizeKnown() ? $1.bytes() - $1.onDevice() : 0)
+        }
         if away > 0 {
           Label(String(localized: "\(size(away)) of it only in iCloud"), systemImage: "icloud")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
+        if listed.contains(where: { !$0.sizeKnown() }) {
+          Label("Some iCloud items have no size shown", systemImage: "icloud")
             .font(.footnote)
             .foregroundStyle(.secondary)
         }
@@ -300,6 +327,13 @@ struct LibraryBrowser: View {
     }
     .padding(.horizontal)
     .padding(.bottom, 10)
+  }
+
+  private var summaryTitle: String {
+    let count = String(localized: "\(listed.count) items")
+    return listed.allSatisfy { $0.sizeKnown() }
+      ? "\(count) · \(size(listed.reduce(0) { $0 + $1.bytes() }))"
+      : count
   }
 
   /// The choice between items, years and months, floating above the bottom as in Photos.
@@ -353,8 +387,21 @@ struct LibraryBrowser: View {
     Set(uploads.queue.map { $0.id })
   }
 
+  /// Items being staged are not in the queue yet and must not enter a deletion session.
+  private var preparing: Bool {
+    if case .working = uploads.stage {
+      return true
+    }
+    return false
+  }
+
   private var markable: Set<String> {
     Set(listed.map { $0.id }).subtracting(away)
+  }
+
+  /// Items not already involved in an upload, in the order shown in the grid.
+  private var reviewable: [MediaItem] {
+    listed.filter { !away.contains($0.id) }
   }
 
   private var all: Bool {
@@ -588,7 +635,9 @@ struct SpanCards<Header: View, Destination: View>: View {
       VStack(alignment: .leading, spacing: 1) {
         Text(PeriodName(span.period).value())
           .font(.headline)
-        Text(verbatim: "\(span.bytes.formatted(.byteCount(style: .file))) · \(String(localized: "\(span.count) items"))")
+        Text(verbatim: span.sizeKnown
+          ? "\(span.bytes.formatted(.byteCount(style: .file))) · \(String(localized: "\(span.count) items"))"
+          : String(localized: "\(span.count) items"))
           .font(.footnote.monospacedDigit())
           .foregroundStyle(.secondary)
       }
@@ -632,6 +681,7 @@ struct PeriodName {
 struct SelectionBar: View {
   let count: Int
   let bytes: Int64
+  let allSizesKnown: Bool
   let cloud: String
   let act: (Deed) -> Void
 
@@ -640,7 +690,9 @@ struct SelectionBar: View {
       Text(
         count == 0
           ? String(localized: "Tap or slide across items")
-          : String(localized: "\(bytes.formatted(.byteCount(style: .file))) selected")
+          : allSizesKnown
+            ? String(localized: "\(bytes.formatted(.byteCount(style: .file))) selected")
+            : String(localized: "Some sizes unknown")
       )
         .font(.footnote.weight(.semibold).monospacedDigit())
         .foregroundStyle(.secondary)

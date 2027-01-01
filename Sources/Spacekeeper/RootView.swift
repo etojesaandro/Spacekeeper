@@ -15,7 +15,7 @@ struct RootView: View {
   @AppStorage("Spacekeeper.toured") private var welcomed = false
   @Environment(\.scenePhase) private var phase
   // The ClientID names the application to Yandex; it is public, not a secret.
-  private let signIn = YandexSignIn(client: "3dc12ba965ba42bc81540825932299c0")
+  private let signIn = YandexSignIn(client: "390f25e234be4c8c8ee080c0eba7a3ae")
 
   /// - Parameters:
   ///   - survey: The library survey.

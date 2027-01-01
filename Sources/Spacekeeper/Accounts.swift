@@ -255,6 +255,10 @@ final class Clouds {
   private(set) var name: String
   /// Whether the user is signed in to the chosen cloud.
   private(set) var connected: Bool
+  /// Whether new uploads go into a folder of this iPhone's own.
+  private(set) var separateFolder: Bool
+  /// Name of that folder.
+  private(set) var folderName: String
   private let choice: Choice
 
   /// - Parameter choice: Which cloud is chosen.
@@ -262,6 +266,18 @@ final class Clouds {
     self.choice = choice
     self.name = choice.account().name()
     self.connected = choice.account().signedIn()
+    self.separateFolder = UploadFolderSetting.enabled()
+    self.folderName = UploadFolderSetting.name()
+  }
+
+  func setSeparateFolder(_ on: Bool) {
+    UploadFolderSetting.setEnabled(on)
+    separateFolder = on
+  }
+
+  func setFolderName(_ name: String) {
+    UploadFolderSetting.setName(name)
+    folderName = UploadFolderSetting.name()
   }
 
   /// The chosen cloud.

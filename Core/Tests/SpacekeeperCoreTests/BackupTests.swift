@@ -170,6 +170,41 @@ struct BackupTests {
     #expect(await second.poured() == ["a 0 true", "b 0 true"])
   }
 
+  @Test("skips unknown cloud sizes for device backups and fetches them when asked")
+  func unknownCloudSize() async throws {
+    let near = Desk()
+    let far = Desk()
+    defer {
+      near.remove()
+      far.remove()
+    }
+    let cloud = MediaItem(
+      id: "cloud",
+      name: "CLOUD.HEIC",
+      video: false,
+      seconds: 0,
+      created: Date(timeIntervalSince1970: 1),
+      modified: Date(timeIntervalSince1970: 2),
+      size: 0,
+      local: 0,
+      sizeKnown: false
+    )
+    let contents = ["cloud": [Data("hello".utf8)]]
+    let first = ArrangedStock(items: [cloud], contents: contents)
+    let second = ArrangedStock(items: [cloud], contents: contents)
+
+    let skipped = try await backup(near, first, reach: .device).run()
+    let reached = try await backup(far, second, reach: .everything).run()
+
+    #expect(skipped.copied.isEmpty)
+    #expect(skipped.away == 1)
+    #expect(skipped.failed.isEmpty)
+    #expect(!skipped.broken)
+    #expect(await first.poured().isEmpty)
+    #expect(reached.copied.map { $0.id } == ["cloud"])
+    #expect(reached.away == 0)
+  }
+
   @Test("never takes a file that broke off on the way for a finished copy")
   func brokenOff() async throws {
     let desk = Desk()

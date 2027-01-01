@@ -22,9 +22,14 @@ struct CloudTab: View {
     NavigationStack {
       Group {
         if clouds.connected {
-          CloudFolder(kept: kept, cloud: clouds.name, path: "")
+          CloudFolder(
+            kept: kept,
+            cloud: clouds.name,
+            path: "",
+            deviceFolder: clouds.separateFolder ? clouds.folderName : ""
+          )
             // Another cloud or another account keeps other things.
-            .id("\(clouds.name)·\(clouds.connected)")
+            .id("\(clouds.name)·\(clouds.connected)·\(clouds.folderName)·\(clouds.separateFolder)")
         } else {
           ContentUnavailableView {
             Label("No cloud connected", systemImage: "icloud.slash")
@@ -51,6 +56,7 @@ struct CloudFolder: View {
   private let kept: Kept
   private let cloud: String
   private let path: String
+  private let deviceFolder: String
   @ViewState private var shelves: [Shelf] = []
   @ViewState private var problem = ""
   @ViewState private var viewing: [String] = []
@@ -60,10 +66,12 @@ struct CloudFolder: View {
   ///   - kept: What the cloud keeps.
   ///   - cloud: The cloud's name.
   ///   - path: The folder to show, below the app's own folder; "" is the top.
-  init(kept: Kept, cloud: String, path: String) {
+  ///   - deviceFolder: This iPhone's own folder for a shortcut at the top; "" for none.
+  init(kept: Kept, cloud: String, path: String, deviceFolder: String = "") {
     self.kept = kept
     self.cloud = cloud
     self.path = path
+    self.deviceFolder = deviceFolder
   }
 
   var body: some View {
@@ -87,7 +95,10 @@ struct CloudFolder: View {
 
   @ViewBuilder private var content: some View {
     if let shelf = shelves.first {
-      if shelf.folders().isEmpty, shelf.originals().isEmpty {
+      // This iPhone's folder is shown as its own card, not twice.
+      let deviceCard = !deviceFolder.isEmpty && path.isEmpty && shelf.folders().contains(deviceFolder)
+      let rest = deviceCard ? shelf.folders().filter { $0 != deviceFolder } : shelf.folders()
+      if !deviceCard, rest.isEmpty, shelf.originals().isEmpty {
         ContentUnavailableView(
           "Nothing here yet",
           systemImage: "icloud",
@@ -97,8 +108,11 @@ struct CloudFolder: View {
         let width = width > 0 ? width : UIScreen.main.bounds.width
         ScrollView {
           VStack(alignment: .leading, spacing: 16) {
-            if !shelf.folders().isEmpty {
-              folders(shelf.folders(), width: width)
+            if deviceCard {
+              thisIPhoneCard(width: width)
+            }
+            if !rest.isEmpty {
+              folders(rest, width: width)
             }
             if !shelf.originals().isEmpty {
               originals(shelf.originals(), width: width)
@@ -134,6 +148,35 @@ struct CloudFolder: View {
     } else {
       ProgressView()
     }
+  }
+
+  private func thisIPhoneCard(width: CGFloat) -> some View {
+    NavigationLink {
+      CloudFolder(kept: kept, cloud: cloud, path: deviceFolder)
+    } label: {
+      HStack(spacing: 12) {
+        Image(systemName: "iphone")
+          .font(.title2)
+          .foregroundStyle(.tint)
+        VStack(alignment: .leading, spacing: 2) {
+          Text("This iPhone")
+            .font(.headline)
+          Text(deviceFolder)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+        }
+        Spacer(minLength: 0)
+        Image(systemName: "chevron.right")
+          .font(.footnote.weight(.semibold))
+          .foregroundStyle(.tertiary)
+      }
+      .padding(14)
+      .frame(width: width - 32, alignment: .leading)
+      .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+    .buttonStyle(.plain)
+    .padding(.horizontal, 16)
   }
 
   private func folders(_ folders: [String], width: CGFloat) -> some View {
@@ -186,10 +229,12 @@ struct CloudFolder: View {
     }
   }
 
-  /// A folder's name for people: a month folder inside a year reads as the month.
+  /// A folder's name for people: a month folder inside a year reads as the month,
+  /// at the top level or inside an iPhone's folder alike.
   private func name(of folder: String) -> String {
     let levels = folder.split(separator: "/").map(String.init)
-    if levels.count == 2, levels[0].count == 4, let year = Int(levels[0]), let month = Int(levels[1]),
+    let tail = Array(levels.suffix(2))
+    if tail.count == 2, tail[0].count == 4, let year = Int(tail[0]), let month = Int(tail[1]),
       (1...12).contains(month)
     {
       return PeriodName(.month(year, month)).value()
