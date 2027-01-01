@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Spacekeeper privacy policy
 
-*Last updated: 29 December 2026*
+*Last updated: 2 January 2027*
 
 Spacekeeper is an iPhone utility for keeping photos and videos on the user's
 own storage. The developer, etojesaandro, has no servers that receive photos,
@@ -79,6 +79,23 @@ during cable backup, Spacekeeper does not share user content or personal data
 with third parties. It contains no advertising, analytics, or crash-reporting
 SDKs and does not track users.
 
+## Data retention and deletion requests at a glance
+
+| Data type | Where it is stored | How long it is kept |
+|---|---|---|
+| Google OAuth refresh token | iOS Keychain on this iPhone only | Until you tap **Sign out** in Spacekeeper or revoke access in Google Account settings |
+| Yandex access token | iOS Keychain on this iPhone only | Until you tap **Sign out** in Spacekeeper or until it expires / is revoked in Yandex ID |
+| Photos and videos you upload | Your own Google Drive or Yandex Disk account | Until you delete them in that cloud service |
+| Temporary staged upload files | Private folder of Spacekeeper on the iPhone | Deleted immediately after the cloud copy is verified, or when you cancel |
+| Library metadata cache (names, sizes, dates) | Private cache folder of Spacekeeper on the iPhone | Until you uninstall the app or iOS purges app caches |
+
+The developer holds no user accounts, no database of users and no server-side
+copies of your files, so there is no developer-side user database to delete.
+To revoke access to your Google data on Google's side at any time, visit
+[Google Account connections](https://myaccount.google.com/connections) and
+remove Spacekeeper. For any privacy or deletion request, write to
+**ioffload1204@gmail.com**; we respond and confirm completion within 30 days.
+
 ## Deletion, verification, and control
 
 Before Spacekeeper treats a move as safe, it compares the cloud-reported size
@@ -109,7 +126,7 @@ the computer. Nothing is exposed as a network service on other networks.
 - No analytics, advertising, tracking, or third-party crash reporting.
 - No selling, renting, or sharing user content with data brokers.
 - No use of photos or Google data to train AI models or generate intimate or
-  other AI imagery.
+  other AI imagery (AI NCII).
 
 If these practices ever change, this policy will be updated before the change
 and the App Store privacy information will be updated to match.
@@ -122,5 +139,7 @@ collect personal information from anyone.
 ## Contact
 
 Privacy questions and deletion or access requests can be sent to
-**ioffload1204@gmail.com**, or posted at
+**ioffload1204@gmail.com** (we respond within 30 days), or posted at
 [github.com/etojesaandro/Spacekeeper/issues](https://github.com/etojesaandro/Spacekeeper/issues).
+
+[Home](https://spacekeeper.tiotech.ma/) · [Terms of Service](https://spacekeeper.tiotech.ma/terms/) · [Support](https://spacekeeper.tiotech.ma/support/)
