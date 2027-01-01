@@ -1,2 +1,2 @@
 "CFBundleDisplayName" = "Spacekeeper";
-"NSPhotoLibraryUsageDescription" = "Spacekeeper liest deine Fotos und Videos, um zu zeigen, welche den meisten Platz belegen, und entfernt die, die du in deine Cloud verschiebst.";
+"NSPhotoLibraryUsageDescription" = "Spacekeeper liest deine Fotos und Videos, um die größten Objekte anzuzeigen, und entfernt diejenigen, die du in die Cloud verschiebst oder löschen möchtest.";

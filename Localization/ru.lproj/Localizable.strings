@@ -181,10 +181,10 @@
 "Sort and filter" = "Сортировка и фильтр";
 "Sort by size or by date with the button at the top right of the Library." = "Сортируйте по размеру или по дате кнопкой в правом верхнем углу Медиатеки.";
 "Spacekeeper asks to see your photos next. It reads them on this iPhone only." = "Далее Spacekeeper попросит доступ к фото. Он читает их только на этом iPhone.";
+"Spacekeeper is checking your photo and video sizes to find what takes the most space." = "Spacekeeper проверяет размер фото и видео, чтобы найти, что занимает больше всего места.";
 "Spacekeeper needs to see your photos to show which ones take the most space." = "Spacekeeper нужен доступ к фото, чтобы показать, какие занимают больше всего места.";
 "Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive." = "Spacekeeper видит только файлы, которые сам кладёт в папку Spacekeeper на вашем Диске.";
 "Spacekeeper shows what takes the most room and keeps the originals safe elsewhere." = "Spacekeeper показывает, что занимает больше всего места, и надёжно хранит оригиналы в другом месте.";
-"Spacekeeper weighs every photo and video once; later it only looks at what is new." = "Spacekeeper один раз измеряет каждое фото и видео; потом смотрит только новое.";
 "Start spacekeeper-backup on the computer" = "Запустите spacekeeper-backup на компьютере";
 "Taken" = "Снято";
 "Tap Select, slide across pictures and tap Move. Each copy is checked before iOS asks to delete the original." = "Нажмите «Выбрать», проведите пальцем по снимкам и нажмите «Переместить». Каждая копия проверяется, прежде чем iOS предложит удалить оригинал.";

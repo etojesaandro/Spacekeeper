@@ -181,10 +181,10 @@
 "Sort and filter" = "Trier et filtrer";
 "Sort by size or by date with the button at the top right of the Library." = "Triez par taille ou par date avec le bouton en haut à droite de la photothèque.";
 "Spacekeeper asks to see your photos next. It reads them on this iPhone only." = "Spacekeeper demande ensuite à voir vos photos. Il les lit uniquement sur cet iPhone.";
+"Spacekeeper is checking your photo and video sizes to find what takes the most space." = "Spacekeeper mesure vos photos et vidéos pour trouver ce qui prend le plus de place.";
 "Spacekeeper needs to see your photos to show which ones take the most space." = "Spacekeeper doit voir vos photos pour montrer celles qui prennent le plus de place.";
 "Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive." = "Spacekeeper ne voit que les fichiers qu’il place dans le dossier Spacekeeper de votre Drive.";
 "Spacekeeper shows what takes the most room and keeps the originals safe elsewhere." = "Spacekeeper montre ce qui prend le plus de place et garde les originaux en sécurité ailleurs.";
-"Spacekeeper weighs every photo and video once; later it only looks at what is new." = "Spacekeeper pèse chaque photo et vidéo une fois ; ensuite, il ne regarde que les nouveautés.";
 "Start spacekeeper-backup on the computer" = "Lancez spacekeeper-backup sur l’ordinateur";
 "Taken" = "Prise le";
 "Tap Select, slide across pictures and tap Move. Each copy is checked before iOS asks to delete the original." = "Touchez Sélectionner, glissez sur les photos et touchez Déplacer. Chaque copie est vérifiée avant qu’iOS ne propose de supprimer l’original.";

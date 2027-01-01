@@ -19,7 +19,9 @@ confirm every deletion.
   and filters by photo, video, and iCloud-only items. Items kept only in iCloud
   are not downloaded just to measure them.
 - **Move, Copy or Delete only** — background uploads into `YYYY/MM` folders,
-  with capture dates. Cable backup to a computer works without internet or cloud storage.
+  with capture dates. By default each iPhone gets its own subfolder named after
+  the phone, so several iPhones on one Yandex Disk or Google account keep their
+  files separate. Cable backup to a computer works without internet or cloud storage.
 - **Bring them back** — browse what Spacekeeper keeps in your cloud and restore
   originals to Photos, including Live Photos.
 - **Keep or Kick** — review photos one by one and delete chosen items through

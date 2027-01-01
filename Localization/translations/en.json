@@ -65,7 +65,7 @@
   "other": "%lld items"
  },
  "Info:CFBundleDisplayName": "Spacekeeper",
- "Info:NSPhotoLibraryUsageDescription": "Spacekeeper reads your photos and videos to show which ones take the most space, and removes the ones you move to your cloud.",
+ "Info:NSPhotoLibraryUsageDescription": "Spacekeeper reads your photos and videos to show which ones take the most space, and removes the ones you move to your cloud or choose to delete.",
  "Move %lld items": {
   "format": "Move %#@n@",
   "one": "%lld item",

@@ -58,7 +58,7 @@ struct LibraryTab: View {
             Label("Reading your library", systemImage: "photo.stack")
           } description: {
             VStack(spacing: 12) {
-              Text("Spacekeeper weighs every photo and video once; later it only looks at what is new.")
+              Text("Spacekeeper is checking your photo and video sizes to find what takes the most space.")
               ProgressView(value: Double(done), total: Double(max(of, 1)))
                 .frame(maxWidth: 240)
               Text("\(done.formatted()) of \(of.formatted())")

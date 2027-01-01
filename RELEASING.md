@@ -100,7 +100,8 @@ sign-ins on a device signed with the release bundle ID `com.saa.spacekeeper`.
    current app has the API-only type, create a new user-authorization app; its
    app-folder will be separate from the old one.
 3. Name it **Spacekeeper**, set a monitored contact email, homepage
-   `https://spacekeeper.tiotech.ma/`, and add a short description.
+   `https://spacekeeper.tiotech.ma/`, and a short description (keep the
+   description field filled; check its public card afterwards).
 4. Under app platforms choose **Web service** and set Redirect URI to
    `https://oauth.yandex.com/verification_code`.
 5. Grant only `cloud_api:disk.app_folder` (access to the application's folder).
@@ -131,23 +132,41 @@ different project.
    `com.saa.spacekeeper` and Client ID
    `951050873125-me2mos7fge65eqt1qr5q3vbv2pefjmhi.apps.googleusercontent.com`
    (or update `AppDelegate.swift` if a new client ID is used).
-5. In **Branding** set **App name** to **Spacekeeper**, choose a monitored User support email,
-   and set:
+5. In **Branding** set **App name** to **Spacekeeper**, upload the 120 x 120
+   app icon (`AppStore/Spacekeeper-google-icon-120.png`), choose a monitored User
+   support email and developer contact email, and set:
    - App homepage: `https://spacekeeper.tiotech.ma/`
    - Privacy policy: `https://spacekeeper.tiotech.ma/privacy/`
-   - Terms of service: provide one if the console requires it before verification.
-6. Verify ownership of the domain used by those links in **Google Search
-   Console** (for the GitHub Pages URL, add a Search Console verification file
-   to the Pages source), then add the matching domain to **Authorized domains**.
-   Make sure the homepage links to the exact privacy-policy URL above.
-7. For an External production app, run **Verify branding**, fix any issues, and
-   click **Publish branding** while verification is valid (7 days). Until this
-   is published, users may continue seeing the old brand. Scope verification is
-   separate; `drive.file` is non-sensitive, but brand verification is still
-   required for the new public name/logo.
-8. Test on a fresh iPhone account or a non-test user: sign in, deny once, retry,
-   check refresh after an hour and after 8+ days, revoke Google access, and
-   reconnect. Sign out in Spacekeeper revokes the stored refresh token.
+   - Terms of service: `https://spacekeeper.tiotech.ma/terms/`
+   (all three are hosted in `docs/` of this repository).
+6. Domain ownership:
+   - Google OAuth brand verification rejects `*.github.io` subdomains as a
+     third-party platform even when a URL-prefix property is verified in Search
+     Console. Use the custom domain `spacekeeper.tiotech.ma` attached to GitHub
+     Pages (`docs/CNAME`).
+   - In **Google Search Console** verify a **Domain property** for the top
+     private domain (`tiotech.ma`) with a DNS TXT record on the root domain,
+     under the same Google account that is an Owner of the Google Cloud project.
+   - In **Authorized domains** list `tiotech.ma` (not the subdomain and not
+     `github.io`), and remove any old `etojesaandro.github.io` entry.
+   - Make sure the homepage links to the exact privacy policy URL above; the
+     homepage privacy link is an exact URL match on purpose.
+7. Publishing and brand verification are separate:
+   - `drive.file` is a non-sensitive scope. Clicking **Publish app** on Audience
+     moves Publishing status to `In production` and removes the 7-day refresh
+     token expiry without scope review or brand verification.
+   - To show the verified name and logo without the "Google hasn't verified this
+     app" warning, click **Verify Branding** once after fields and URLs are
+     saved, wait for the review (typically minutes, sometimes 1-3 business days;
+     do not spam the button), then click **Publish branding** while the result is
+     valid (7 days). Before retrying after an edit, run Search Console **URL
+     Inspection > Test Live URL** and **Request indexing** on homepage and
+     privacy policy to bypass cached crawls, and check Spam/Promotions for mail
+     from `api-oauth-dev-verification-reply` or "Third Party Data Safety".
+8. Test on a fresh iPhone build signed with bundle ID `com.saa.spacekeeper` and a
+   Google account not listed as a test user: sign in, deny once, retry, check
+   refresh after an hour and after 8+ days, revoke Google access, and reconnect.
+   Sign out in Spacekeeper revokes the stored refresh token.
 
 ## 7. Create the app in App Store Connect (once)
 
@@ -195,13 +214,25 @@ In App Store Connect, open the app's **1.0** version and fill in:
 | Age rating | Complete the current Age Ratings questionnaire and content descriptors based on the app |
 | App Privacy | **Data Not Collected**, checked against the answers in the privacy section |
 | Price | Free |
+| Copyright | `2027 etojesaandro` (or the owner's name) |
 | Build | The TestFlight build |
 
 If distributing in the European Union, complete and verify the **trader status**
 in App Store Connect before submitting.
 
-**App Review Information**: give test accounts for both Yandex and Google with
-a few photos in each Spacekeeper folder, and a note such as:
+**App Review Information**: tick **Sign-in required** and give working test
+accounts for both Yandex and Google with a few photos in each Spacekeeper folder.
+Prepare them carefully:
+
+- They must sign in with email and password alone, without a push prompt or SMS
+  code sent to your personal phone (check with an incognito browser session
+  first).
+- Upload the seed photos into Google Drive **through Spacekeeper** under the test
+  Google account. With the `drive.file` scope Google Drive only shows files
+  created by this OAuth app, so files dropped into the folder via Drive's web UI
+  would not appear to the reviewer.
+
+Add a note such as:
 
 > Spacekeeper moves photos the user picks to the user's own Yandex Disk or
 > Google Drive and deletes them from the iPhone only after the copy is
