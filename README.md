@@ -12,10 +12,16 @@ Project page, privacy policy and support:
 
 ## What it does
 
-- **Library** — a grid like Photos, with each item's size on it; biggest first,
-  or by date; by year and month, with what each period weighs.
+- **Library** — a grid like Photos, with local file sizes on it; biggest first,
+  or by date; by year and month. Items kept only in iCloud are not downloaded
+  just to measure them and show an unknown size until their data is on the phone.
+- **Keep or Kick** — review a year, month or the whole library full screen: swipe
+  left to keep and right to mark for deletion, then confirm the whole choice once.
 - **Move, Copy or Delete only** — uploads run in the background and survive
-  leaving the app. Files go into `YYYY/MM` folders and keep their capture dates.
+  leaving the app. By default each iPhone uploads into its own folder (named
+  after the phone) with `YYYY/MM` folders inside, so several phones sharing one
+  Yandex Disk or Google account do not mix their files. The subfolder can be
+  renamed or turned off in the Clouds screen; files keep their capture dates.
 - **Cloud** — browse what Yandex Disk or Google Drive keeps and restore
   originals, Live Photos included, back to Photos.
 - **Backup to a computer** — over the cable to Windows, macOS or Linux, in the

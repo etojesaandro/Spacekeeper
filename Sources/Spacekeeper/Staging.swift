@@ -6,8 +6,9 @@ import os
 
 /// Lays the files of library items ready for upload in the outbox's store.
 ///
-/// Each file is given its place in the cloud: a folder for the year and
-/// month the item was made, and a name that starts with that moment.
+/// Each file is given its place in the cloud: the chosen upload folder for
+/// this iPhone (when one is set), a folder for the year and month the item
+/// was made, and a name that starts with that moment.
 ///
 /// The system can only upload a file that lies in the app's own folders
 /// while the app is closed, so each file of an item is placed there. A video
@@ -15,11 +16,15 @@ import os
 /// the library's file and so needs no extra space; everything else is copied.
 struct Staging: Sendable {
   private let store: URL
+  private let folderProvider: @Sendable () -> String
   private let log = Logger(subsystem: "Spacekeeper", category: "staging")
 
-  /// - Parameter store: Folder the outbox sends from.
-  init(store: URL) {
+  /// - Parameters:
+  ///   - store: Folder the outbox sends from.
+  ///   - folder: Name of the folder below the cloud's own folder for new uploads; "" for its top.
+  init(store: URL, folder: @escaping @Sendable () -> String = { "" }) {
     self.store = store
+    self.folderProvider = folder
   }
 
   /// The item as a consignment, with its files lying in a folder of their own.
@@ -40,8 +45,12 @@ struct Staging: Sendable {
       try? root.setResourceValues(unsaved)
       let taken = asset.creationDate ?? .distantPast
       let resources = PHAssetResource.assetResources(for: asset)
-      let names = Placement(taken: taken, id: item.id, zone: .current)
-        .paths(for: resources.map { $0.originalFilename })
+      // Fixed for the whole consignment, so all its files land in one folder.
+      let uploadFolder = UploadFolder(name: folderProvider())
+      let names = uploadFolder.paths(
+        Placement(taken: taken, id: item.id, zone: .current)
+          .paths(for: resources.map { $0.originalFilename })
+      )
       var parcels: [Parcel] = []
       for (index, resource) in resources.enumerated() {
         let file = place.appendingPathComponent("\(index)-\(resource.originalFilename)")
@@ -101,7 +110,7 @@ struct Staging: Sendable {
         continuation.resume(returning: (video as? AVURLAsset).map { [$0] } ?? [])
       }
     }
-    guard let video = lent.first, bytes(at: video.url) == ResourceWeight(resource).bytes() else {
+    guard let video = lent.first, bytes(at: video.url) > 0 else {
       return false
     }
     let refused = withExtendedLifetime(video) {
@@ -118,10 +127,10 @@ struct Staging: Sendable {
 
   /// Places a copy of the resource, fetching it from iCloud when it is not on the device.
   private func copy(of resource: PHAssetResource, at file: URL) async throws {
-    let needed = ResourceWeight(resource).bytes()
+    let needed = await ResourceSize.bytes(of: resource, network: false)
     let free = try store.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
       .volumeAvailableCapacityForImportantUsage ?? .max
-    guard needed <= free else {
+    if let needed, needed > free {
       throw NoRoomForCopy(name: resource.originalFilename, needed: needed, free: free)
     }
     let options = PHAssetResourceRequestOptions()

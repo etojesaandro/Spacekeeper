@@ -110,7 +110,9 @@ final class CableBackup {
       let gone = try await bin.delete(going)
       survey.forget(gone)
       held = []
-      let size = gone.reduce(0) { $0 + $1.bytes() }.formatted(.byteCount(style: .file))
+      let size = gone.allSatisfy { $0.sizeKnown() }
+        ? gone.reduce(0) { $0 + $1.bytes() }.formatted(.byteCount(style: .file))
+        : String(localized: "Size unknown")
       let left = going.count - gone.count
       note = String(
         localized: "\(gone.count) items, \(size), are on the computer and in Recently Deleted on this iPhone. The space is freed once Recently Deleted is emptied."

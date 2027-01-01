@@ -375,6 +375,30 @@ struct YandexDiskTests {
     #expect(await wire.asked().map { $0.method } == ["GET", "PUT", "PUT", "GET"])
   }
 
+  @Test("makes an iPhone folder named with spaces and Cyrillic below the app folder")
+  func makesIPhoneFolder() async throws {
+    let wire = ScriptedWire([missing, created, created, created, link])
+
+    let path = UploadFolder(name: "iPhone Мама").path("2025/03/IMG_0001.MOV")
+    _ = try await plain(wire).door(for: path, bytes: 5)
+
+    let asked = await wire.asked()
+    #expect(asked.map { $0.method } == ["GET", "PUT", "PUT", "PUT", "GET"])
+    let paths = asked.compactMap { request in
+      URLComponents(url: request.url, resolvingAgainstBaseURL: false)?.queryItems?
+        .first { $0.name == "path" }?.value
+    }
+    #expect(
+      paths == [
+        "app:/iPhone Мама/2025/03/IMG_0001.MOV",
+        "app:/iPhone Мама",
+        "app:/iPhone Мама/2025",
+        "app:/iPhone Мама/2025/03",
+        "app:/iPhone Мама/2025/03/IMG_0001.MOV",
+      ]
+    )
+  }
+
   @Test("makes no folders when the Disk has them already")
   func foldersThere() async throws {
     let wire = ScriptedWire([link])

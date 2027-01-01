@@ -7,5 +7,10 @@
   "Spacekeeper.cloud",
   "application/x-www-form-urlencoded",
   "failed %@, %@: %@",
-  "read %lld items in %@ s, %@ remembered"
+  "read %lld items in %@ s, %@ remembered",
+  "Hallo",
+  "Hola",
+  "Bonjour",
+  "Ciao",
+  "Olá"
 ]

@@ -41,7 +41,7 @@ struct LibraryViewer: View {
         (
           item.created.formatted(date: .abbreviated, time: .omitted),
           "\(item.created.formatted(date: .omitted, time: .shortened)) · "
-            + item.bytes().formatted(.byteCount(style: .file))
+            + item.sizeLabel()
         )
       },
       page: { item, shown in
@@ -94,7 +94,7 @@ struct LibraryViewer: View {
       Fact(name: String(localized: "Kind"), value: item.video ? String(localized: "Video") : String(localized: "Photo")),
       Fact(name: String(localized: "File"), value: item.name),
       Fact(name: String(localized: "Taken"), value: item.created.formatted(date: .long, time: .shortened)),
-      Fact(name: String(localized: "Size"), value: item.bytes().formatted(.byteCount(style: .file))),
+      Fact(name: String(localized: "Size"), value: item.sizeLabel()),
     ]
     if item.video {
       facts.append(
@@ -107,11 +107,15 @@ struct LibraryViewer: View {
     facts.append(
       Fact(
         name: String(localized: "On this iPhone"),
-        value: item.onDevice() >= item.bytes()
-          ? String(localized: "Yes")
-          : item.onDevice() == 0
+        value: !item.sizeKnown()
+          ? (item.onDevice() == 0
             ? String(localized: "No, only in iCloud")
-            : String(localized: "\(item.onDevice().formatted(.byteCount(style: .file))) of it")
+            : item.onDevice().formatted(.byteCount(style: .file)))
+          : item.onDevice() >= item.bytes()
+            ? String(localized: "Yes")
+            : item.onDevice() == 0
+              ? String(localized: "No, only in iCloud")
+              : String(localized: "\(item.onDevice().formatted(.byteCount(style: .file))) of it")
       )
     )
     return facts

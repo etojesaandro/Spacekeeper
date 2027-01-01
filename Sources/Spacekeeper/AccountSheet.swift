@@ -13,6 +13,7 @@ struct AccountSheet: View {
   private let signIn: YandexSignIn
   private let busy: Bool
   @ViewState private var connected: Set<String>
+  @ViewState private var folderDraft: String
   @ViewState private var problem = ""
   @ViewState private var working = false
   @ViewState private var askingYandex = false
@@ -40,6 +41,7 @@ struct AccountSheet: View {
     _connected = ViewState(
       initialValue: Set(clouds.all().filter { $0.signedIn() }.map { $0.key() })
     )
+    _folderDraft = ViewState(initialValue: clouds.folderName)
   }
 
   var body: some View {
@@ -70,6 +72,41 @@ struct AccountSheet: View {
             busy
               ? String(localized: "The cloud can be changed once nothing is waiting to upload.")
               : String(localized: "Move, Copy and the Cloud tab use the cloud chosen here.")
+          )
+        }
+        Section {
+          Toggle("Separate folder for this iPhone", isOn: Binding(
+            get: { clouds.separateFolder },
+            set: { clouds.setSeparateFolder($0) }
+          ))
+          .disabled(busy)
+          if clouds.separateFolder {
+            TextField("Folder name", text: $folderDraft)
+              .disableAutocorrection(true)
+              .disabled(busy)
+              .onChange(of: folderDraft) { _, value in
+                clouds.setFolderName(value)
+              }
+              .onSubmit {
+                folderDraft = clouds.folderName
+              }
+              .onChange(of: clouds.separateFolder) { _, _ in
+                folderDraft = clouds.folderName
+              }
+              .onDisappear {
+                folderDraft = clouds.folderName
+              }
+            Text(verbatim: "\(clouds.folderName)/YYYY/MM/…")
+              .font(.caption.monospaced())
+              .foregroundStyle(.secondary)
+          }
+        } header: {
+          Text("Folder for new uploads")
+        } footer: {
+          Text(
+            clouds.separateFolder
+              ? String(localized: "Other iPhones on the same cloud account get their own folders, so your files do not mix. Files already uploaded stay where they are.")
+              : String(localized: "New uploads go into the top folder, together with uploads from other iPhones. Files already uploaded stay where they are.")
           )
         }
         Section(yandex.name()) {
@@ -107,6 +144,12 @@ struct AccountSheet: View {
           Text(google.name())
         } footer: {
           Text("Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive.")
+        }
+        Section {
+          Link(
+            "Privacy Policy",
+            destination: URL(string: "https://spacekeeper.tiotech.ma/privacy/")!
+          )
         }
         if !problem.isEmpty {
           Section {

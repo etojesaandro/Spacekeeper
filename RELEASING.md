@@ -15,8 +15,9 @@ change the bundle ID to something temporary such as
 ## 1. Prepare the Mac (once)
 
 1. Update macOS to the latest version.
-2. Install **Xcode** from the Mac App Store. Open it once, accept the licence,
-   and when asked which platforms to install, include **iOS**.
+2. Install **Xcode 26 or later** from the Mac App Store. Open it once, accept the
+   licence, and install the **iOS 26** platform when asked. App Store uploads
+   currently require Xcode 26+ and an iOS 26 SDK.
 3. Open **Terminal** and check that Xcode is ready:
 
    ```sh
@@ -86,6 +87,68 @@ In Xcode, select the **Spacekeeper** project in the left sidebar, then the
 3. Check that the app opens, reads the library, and that signing in to Yandex
    Disk and Google Drive works.
 
+## Prepare the cloud OAuth apps
+
+Do this before external TestFlight testing and App Review, then test both
+sign-ins on a device signed with the release bundle ID `com.saa.spacekeeper`.
+
+### Yandex Disk
+
+1. Open [Yandex OAuth](https://oauth.yandex.ru/) in the developer's own account.
+2. The app type must be **For user authorization** (*Для авторизации пользователей*),
+   not **For API access or debugging**. The type cannot be changed later. If the
+   current app has the API-only type, create a new user-authorization app; its
+   app-folder will be separate from the old one.
+3. Name it **Spacekeeper**, set a monitored contact email, homepage
+   `https://spacekeeper.tiotech.ma/`, and add a short description.
+4. Under app platforms choose **Web service** and set Redirect URI to
+   `https://oauth.yandex.com/verification_code`.
+5. Grant only `cloud_api:disk.app_folder` (access to the application's folder).
+   Do not request access to the whole Disk. Quota pre-checks are optional in the
+   app when `cloud_api:disk.info` is not granted.
+6. Put the new **ClientID** into `YandexSignIn(client: ...)` in
+   `Sources/Spacekeeper/RootView.swift` (and update the existing build if its
+   ClientID changed). Yandex OAuth apps do not have an iOS bundle ID.
+7. Verify that token lifetime and renewal behavior are acceptable: this client
+   uses implicit tokens and asks the user to sign in again after expiry or
+   revocation. Signing out locally deletes the Keychain token and Yandex
+   cookies; the user can also revoke the grant in Yandex ID settings.
+
+### Google Drive
+
+Project number from the current iOS client ID is `951050873125`. Open the
+project explicitly in Google Cloud Console so settings are not changed in a
+different project.
+
+1. Enable **Google Drive API**.
+2. In **Google Auth Platform › Audience** set **User type: External** and
+   **Publishing status: Production** (not Testing, where refresh tokens expire
+   after 7 days).
+3. In **Data Access** include only
+   `https://www.googleapis.com/auth/drive.file`. It is a non-sensitive scope;
+   do not add full-Drive or metadata-read scopes.
+4. In **Clients** confirm the OAuth client type is **iOS**, with Bundle ID
+   `com.saa.spacekeeper` and Client ID
+   `951050873125-me2mos7fge65eqt1qr5q3vbv2pefjmhi.apps.googleusercontent.com`
+   (or update `AppDelegate.swift` if a new client ID is used).
+5. In **Branding** set **App name** to **Spacekeeper**, choose a monitored User support email,
+   and set:
+   - App homepage: `https://spacekeeper.tiotech.ma/`
+   - Privacy policy: `https://spacekeeper.tiotech.ma/privacy/`
+   - Terms of service: provide one if the console requires it before verification.
+6. Verify ownership of the domain used by those links in **Google Search
+   Console** (for the GitHub Pages URL, add a Search Console verification file
+   to the Pages source), then add the matching domain to **Authorized domains**.
+   Make sure the homepage links to the exact privacy-policy URL above.
+7. For an External production app, run **Verify branding**, fix any issues, and
+   click **Publish branding** while verification is valid (7 days). Until this
+   is published, users may continue seeing the old brand. Scope verification is
+   separate; `drive.file` is non-sensitive, but brand verification is still
+   required for the new public name/logo.
+8. Test on a fresh iPhone account or a non-test user: sign in, deny once, retry,
+   check refresh after an hour and after 8+ days, revoke Google access, and
+   reconnect. Sign out in Spacekeeper revokes the stored refresh token.
+
 ## 7. Create the app in App Store Connect (once)
 
 1. Open [appstoreconnect.apple.com](https://appstoreconnect.apple.com) with
@@ -96,7 +159,8 @@ In Xcode, select the **Spacekeeper** project in the left sidebar, then the
 
 ## 8. Upload a build
 
-1. In Xcode's device menu choose **Any iOS Device (arm64)**.
+1. Check **Xcode › About Xcode** is 26 or later and the project uses an iOS 26 SDK.
+   In Xcode's device menu choose **Any iOS Device (arm64)**.
 2. **Product › Archive**. When it finishes, the **Organizer** opens.
 3. Select the new archive and press **Validate App**. This catches most
    problems before Apple's review does. Fix anything it reports and archive
@@ -123,18 +187,21 @@ In App Store Connect, open the app's **1.0** version and fill in:
 | Field | What to enter |
 |---|---|
 | Name, subtitle, promotional text, keywords, description | From `AppStore/listing.json`, one block per language; add each language under **App Information › Localizable Information** |
-| Screenshots | 6.9″ iPhone screenshots are required; take them on an iPhone 15 Pro Max or 16/17 Pro Max, or on the largest iPhone simulator in Xcode |
-| Support URL | `https://etojesaandro.github.io/Spacekeeper/support/` |
-| Marketing URL | `https://etojesaandro.github.io/Spacekeeper/` |
-| Privacy Policy URL | `https://etojesaandro.github.io/Spacekeeper/privacy/` |
+| Screenshots | At least one screenshot for **iPhone with Dynamic Island (medium display)** (for example 1179 × 2556 or 1206 × 2622), without alpha channels. More sizes and localizations are optional. |
+| Support URL | `https://spacekeeper.tiotech.ma/support/` |
+| Marketing URL | `https://spacekeeper.tiotech.ma/` |
+| Privacy Policy URL | `https://spacekeeper.tiotech.ma/privacy/` |
 | Category | Photo & Video; secondary Utilities |
-| Age rating | Answer "None" to every question |
-| App Privacy | **Data Not Collected** |
+| Age rating | Complete the current Age Ratings questionnaire and content descriptors based on the app |
+| App Privacy | **Data Not Collected**, checked against the answers in the privacy section |
 | Price | Free |
 | Build | The TestFlight build |
 
-**App Review Information**: give a Yandex or Google test account with a few
-photos in its Spacekeeper folder, and a note such as:
+If distributing in the European Union, complete and verify the **trader status**
+in App Store Connect before submitting.
+
+**App Review Information**: give test accounts for both Yandex and Google with
+a few photos in each Spacekeeper folder, and a note such as:
 
 > Spacekeeper moves photos the user picks to the user's own Yandex Disk or
 > Google Drive and deletes them from the iPhone only after the copy is
@@ -146,10 +213,9 @@ Then **Add for Review › Submit**. Review usually takes one to three days.
 
 ## If Apple says no
 
-- **Guideline 2.5.1, non-public APIs**: the photo sizes are read through two
-  undocumented PhotoKit properties (`ResourceWeight` in
-  `Sources/Spacekeeper/DevicePhotos.swift`). Reply that they are read-only
-  metadata, or switch to measuring sizes by reading the files.
-- **Sign-in problems**: check that the Google OAuth client and the Yandex app
-  list the bundle ID `com.saa.spacekeeper`.
+- **Sign-in problems**: check the Google iOS client's Bundle ID
+  `com.saa.spacekeeper`, Google Audience status (Production, not Testing),
+  published branding, Drive API status, and the Yandex app type (user
+  authorization, not API-only), scope and Redirect URI. Confirm that Client IDs
+  in the app match those OAuth apps.
 - Anything else: copy the reviewer's message into an issue on GitHub.

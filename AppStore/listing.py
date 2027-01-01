@@ -13,11 +13,11 @@ L["en-US"] = dict(
  name="Spacekeeper",
  subtitle="Free space, keep every photo",
  promotional="See which photos and videos take the most room, then move them to Yandex Disk, Google Drive or your computer. Checked before anything is deleted.",
- keywords="storage,free up space,photo backup,video,cleaner,google drive,yandex disk,cloud,compress,iphone",
+ keywords="storage,free up space,photo backup,video,cleaner,google drive,yandex disk,cloud,iphone",
  description="""Your iPhone is full, but every photo matters. Spacekeeper shows what takes the room and moves it somewhere safe, so you get the space back without losing a single memory.
 
 SEE WHAT TAKES THE ROOM
-• Every photo and video with its size, the biggest first
+• Local file sizes on photos and videos, biggest first
 • Look by year or by month and see what each period weighs
 • Filter photos, videos, or what is only in iCloud
 
@@ -50,7 +50,7 @@ L["ru"] = dict(
  description="""Память iPhone заполнена, но каждое фото важно. Spacekeeper показывает, что занимает место, и переносит это в надёжное хранилище — вы освобождаете место и не теряете ни одного воспоминания.
 
 ЧТО ЗАНИМАЕТ МЕСТО
-• Все фото и видео с размерами, самые большие — вверху
+• Размеры локальных файлов фото и видео — сначала самые большие
 • По годам и месяцам, с весом каждого периода
 • Фильтры: фото, видео, только в iCloud
 
@@ -82,7 +82,7 @@ L["uk"] = dict(
  keywords="пам'ять,звільнити місце,резервна копія,фото,відео,очищення,google диск,хмара,сховище",
  description="""Пам’ять iPhone заповнена, але кожне фото важливе. Spacekeeper показує, що займає місце, і переносить це в надійне сховище — ви звільняєте місце й не втрачаєте жодного спогаду.
 
-• Усі фото й відео з розмірами, найбільші — вгорі; за роками й місяцями
+• Розміри локальних файлів фото й відео, найбільші — спершу; за роками й місяцями
 • Перемістити, скопіювати або просто видалити — один об’єкт чи сотні одразу
 • На Google Диск або Яндекс Диск, за теками років і місяців, з датою зйомки
 • Вивантаження триває у фоні
@@ -98,7 +98,7 @@ L["de-DE"] = dict(
  keywords="speicher,platz freigeben,foto backup,video,aufräumen,google drive,cloud,speicherplatz,iphone",
  description="""Dein iPhone ist voll, aber jedes Foto zählt. Spacekeeper zeigt, was den Platz belegt, und bringt es an einen sicheren Ort – so bekommst du Platz zurück, ohne eine einzige Erinnerung zu verlieren.
 
-• Jedes Foto und Video mit seiner Größe, die größten zuerst; nach Jahr und Monat
+• Lokale Dateigrößen von Fotos und Videos, die größten zuerst; nach Jahr und Monat
 • Verschieben, Kopieren oder nur Löschen – einzeln oder Hunderte auf einmal
 • Zu Google Drive oder Yandex Disk, in Ordnern nach Jahr und Monat, mit Aufnahmedatum
 • Uploads laufen im Hintergrund weiter
@@ -114,7 +114,7 @@ L["es-ES"] = dict(
  keywords="almacenamiento,liberar espacio,copia de fotos,video,limpiar,google drive,nube,iphone",
  description="""Tu iPhone está lleno, pero cada foto importa. Spacekeeper muestra qué ocupa el espacio y lo lleva a un lugar seguro: recuperas espacio sin perder ningún recuerdo.
 
-• Cada foto y vídeo con su tamaño, los más grandes primero; por año y mes
+• Tamaños de los archivos locales de fotos y vídeos, los más grandes primero; por año y mes
 • Mover, Copiar o solo Eliminar: uno o cientos a la vez
 • A Google Drive o Yandex Disk, en carpetas por año y mes, con la fecha de captura
 • Las subidas siguen en segundo plano
@@ -130,7 +130,7 @@ L["fr-FR"] = dict(
  keywords="stockage,libérer espace,sauvegarde photo,vidéo,nettoyage,google drive,cloud,iphone",
  description="""Votre iPhone est plein, mais chaque photo compte. Spacekeeper montre ce qui prend la place et le met à l’abri : vous récupérez de l’espace sans perdre un seul souvenir.
 
-• Chaque photo et vidéo avec sa taille, les plus grosses d’abord ; par année et par mois
+• Tailles locales des fichiers de photos et vidéos, les plus grandes d’abord ; par année et par mois
 • Déplacer, Copier ou seulement Supprimer : un élément ou des centaines
 • Vers Google Drive ou Yandex Disk, en dossiers par année et mois, avec la date de prise de vue
 • Les envois continuent en arrière-plan
@@ -146,7 +146,7 @@ L["it"] = dict(
  keywords="memoria,liberare spazio,backup foto,video,pulizia,google drive,cloud,archivio,iphone",
  description="""Il tuo iPhone è pieno, ma ogni foto conta. Spacekeeper mostra cosa occupa spazio e lo mette al sicuro: recuperi spazio senza perdere un ricordo.
 
-• Ogni foto e video con la sua dimensione, i più grandi prima; per anno e mese
+• Dimensioni locali dei file di foto e video, i più grandi prima; per anno e mese
 • Sposta, Copia o solo Elimina: uno o centinaia alla volta
 • Su Google Drive o Yandex Disk, in cartelle per anno e mese, con la data dello scatto
 • I caricamenti continuano in background
@@ -162,7 +162,7 @@ L["pt-BR"] = dict(
  keywords="armazenamento,liberar espaço,backup de fotos,vídeo,limpeza,google drive,nuvem,iphone",
  description="""Seu iPhone está cheio, mas cada foto importa. O Spacekeeper mostra o que ocupa espaço e leva para um lugar seguro: você recupera espaço sem perder nenhuma lembrança.
 
-• Cada foto e vídeo com seu tamanho, os maiores primeiro; por ano e mês
+• Tamanhos locais dos arquivos de fotos e vídeos, os maiores primeiro; por ano e mês
 • Mover, Copiar ou só Apagar: um item ou centenas de uma vez
 • Para o Google Drive ou Yandex Disk, em pastas por ano e mês, com a data da foto
 • Os envios continuam em segundo plano
@@ -178,7 +178,7 @@ L["zh-Hans"] = dict(
  keywords="存储,释放空间,照片备份,视频,清理,云端硬盘,云,iPhone",
  description="""iPhone 存储已满，但每张照片都很重要。Spacekeeper 显示最占空间的内容，并把它们移到安全的地方——释放空间，不丢失任何回忆。
 
-• 每张照片和每个视频都标明大小，最大的排在最前；可按年或月查看
+• 本地照片和视频的文件大小，最大的排在最前；可按年或月查看
 • 移动、复制或仅删除：一项或上百项
 • 移到 Google 云端硬盘或 Yandex Disk，按年和月分文件夹，保留拍摄日期
 • 上传在后台继续
@@ -194,7 +194,7 @@ L["ja"] = dict(
  keywords="ストレージ,空き容量,写真バックアップ,ビデオ,整理,Googleドライブ,クラウド,iPhone",
  description="""iPhone の容量がいっぱい。でも、どの写真も大切です。Spacekeeper は容量を使っているものを表示し、安全な場所へ移します。思い出を失わずに空き容量を取り戻せます。
 
-• すべての写真とビデオをサイズ付きで大きい順に表示。年別・月別にも
+• ローカル写真とビデオのファイルサイズを大きい順に表示。年別・月別にも
 • 移動、コピー、削除のみ。1 項目でも数百項目でも
 • Google ドライブや Yandex Disk へ、年と月のフォルダに撮影日付きで保存
 • アップロードはバックグラウンドで続行

@@ -332,6 +332,32 @@ struct OutboxTests {
     let standing = await outbox.consignments()[0].standing()
     #expect(await transit.sent().count == 1)
     #expect(standing != .travelling && standing != .safe)
+    guard case .failed(let reason) = standing else {
+      Issue.record("expected a failure, got \(standing)")
+      return
+    }
+    #expect(!reason.contains("Yandex"))
+    #expect(reason.contains(status == 413 ? "too large" : "no room"))
+  }
+
+  @Test("names no particular cloud in a repeated generic upload refusal")
+  func genericRefusalMessage() async throws {
+    let desk = Desk()
+    defer { desk.remove() }
+    let transit = RecordedTransit()
+    let outbox = outbox(desk, ArrangedDepot([:]), transit)
+    try await outbox.accept(try desk.consignment("a", ["A.MOV"]))
+
+    for _ in 0..<3 {
+      await transit.end("A.MOV")
+      await outbox.landed("A.MOV", status: 400)
+    }
+
+    guard case .failed(let reason) = await outbox.consignments()[0].standing() else {
+      Issue.record("expected a failure")
+      return
+    }
+    #expect(reason == "The cloud answered the upload with HTTP 400")
   }
 
   @Test("does not hold a called-off sending against the file")

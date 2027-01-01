@@ -10,14 +10,10 @@ struct DevicePhotos: Sendable {
     return status == .authorized || status == .limited
   }
 
-  /// Reads every photo and video together with its size.
+  /// Reads every photo and video together with its local size.
   ///
-  /// Asking PhotoKit for sizes is the slow part, so an item that is already
-  /// known and has not changed since is taken as it is.
-  ///
-  /// - Parameters:
-  ///   - known: Items read earlier, by identifier.
-  ///   - progress: Told now and then how many items of how many are read.
+  /// Items already known and unchanged since the last reading keep their
+  /// measurements. Resources that are only in iCloud are not downloaded here.
   func items(
     known: [String: MediaItem],
     progress: @escaping @Sendable (Int, Int) -> Void
@@ -27,16 +23,7 @@ struct DevicePhotos: Sendable {
       var items: [MediaItem] = []
       items.reserveCapacity(assets.count)
       for index in 0..<assets.count {
-        autoreleasepool {
-          let asset = assets.object(at: index)
-          if let before = known[asset.localIdentifier],
-            before.unchanged(since: asset.modificationDate ?? .distantPast)
-          {
-            items.append(before)
-          } else {
-            items.append(item(of: asset))
-          }
-        }
+        items.append(await item(of: assets.object(at: index), known: known))
         if index % 100 == 0 {
           progress(index, assets.count)
         }
@@ -45,49 +32,68 @@ struct DevicePhotos: Sendable {
     }.value
   }
 
-  private func item(of asset: PHAsset) -> MediaItem {
-    let weights = PHAssetResource.assetResources(for: asset).map(ResourceWeight.init)
+  private func item(of asset: PHAsset, known: [String: MediaItem]) async -> MediaItem {
+    if let before = known[asset.localIdentifier],
+      before.unchanged(since: asset.modificationDate ?? .distantPast)
+    {
+      return before
+    }
+    let resources = PHAssetResource.assetResources(for: asset)
+    var local: Int64 = 0
+    var sizeKnown = true
+    for resource in resources {
+      if let bytes = await ResourceSize.bytes(of: resource, network: false) {
+        local += bytes
+      } else {
+        sizeKnown = false
+      }
+    }
     return MediaItem(
       id: asset.localIdentifier,
-      name: weights.first?.name() ?? asset.localIdentifier,
+      name: resources.first?.originalFilename ?? asset.localIdentifier,
       video: asset.mediaType == .video,
       seconds: asset.duration,
       created: asset.creationDate ?? .distantPast,
       modified: asset.modificationDate ?? .distantPast,
-      size: weights.reduce(0) { $0 + $1.bytes() },
-      local: weights.reduce(0) { $0 + ($1.local() ? $1.bytes() : 0) }
+      size: sizeKnown ? local : 0,
+      local: local,
+      sizeKnown: sizeKnown
     )
   }
 }
 
-/// Size facts PhotoKit keeps about one stored file of an asset.
-///
-/// PhotoKit has no published way to learn a file's size without reading the
-/// whole file, so this reads two properties that are not part of the public
-/// API. If a future iOS drops them, sizes read as zero and everything counts
-/// as on the device, rather than the app crashing.
-struct ResourceWeight {
-  private let resource: PHAssetResource
-
-  init(_ resource: PHAssetResource) {
-    self.resource = resource
-  }
-
-  func name() -> String {
-    resource.originalFilename
-  }
-
-  func bytes() -> Int64 {
-    guard resource.responds(to: NSSelectorFromString("fileSize")) else {
-      return 0
+/// Measures resource bytes through PhotoKit's public streaming interface.
+enum ResourceSize {
+  static func bytes(of resource: PHAssetResource, network: Bool) async -> Int64? {
+    let options = PHAssetResourceRequestOptions()
+    options.isNetworkAccessAllowed = network
+    let counter = ResourceDataCounter()
+    return await withCheckedContinuation { continuation in
+      PHAssetResourceManager.default().requestData(
+        for: resource,
+        options: options,
+        dataReceivedHandler: { data in counter.add(data.count) },
+        completionHandler: { error in
+          continuation.resume(returning: error == nil ? counter.value() : nil)
+        }
+      )
     }
-    return (resource.value(forKey: "fileSize") as? NSNumber)?.int64Value ?? 0
+  }
+}
+
+private final class ResourceDataCounter: @unchecked Sendable {
+  private let lock = NSLock()
+  private var total = 0
+
+  func add(_ bytes: Int) {
+    lock.lock()
+    total += bytes
+    lock.unlock()
   }
 
-  func local() -> Bool {
-    guard resource.responds(to: NSSelectorFromString("isLocallyAvailable")) else {
-      return true
-    }
-    return (resource.value(forKey: "locallyAvailable") as? NSNumber)?.boolValue ?? true
+  func value() -> Int64 {
+    lock.lock()
+    defer { lock.unlock() }
+    return Int64(total)
   }
 }
