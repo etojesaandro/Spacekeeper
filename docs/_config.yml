@@ -1,3 +1,5 @@
+url: "https://spacekeeper.tiotech.ma"
+baseurl: ""
 title: Spacekeeper
 description: Free up iPhone space without losing a photo.
 theme: jekyll-theme-primer

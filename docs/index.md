@@ -33,6 +33,6 @@ and download files you choose to restore. It does not read or manage the rest
 of your Drive. Files go directly between your iPhone and Google; the developer
 does not receive them.
 
-[Privacy policy](https://etojesaandro.github.io/Spacekeeper/privacy/) ·
-[Support](https://etojesaandro.github.io/Spacekeeper/support/) ·
+[Privacy policy](https://spacekeeper.tiotech.ma/privacy/) ·
+[Support](https://spacekeeper.tiotech.ma/support/) ·
 [Source code](https://github.com/etojesaandro/Spacekeeper) (MIT licence)
