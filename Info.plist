@@ -26,6 +26,6 @@
         <integer>1</integer>
     </array>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>Spacekeeper reads your photos and videos to show which ones take the most space, and removes the ones you move to your cloud.</string>
+    <string>Spacekeeper reads your photos and videos to show which ones take the most space, and removes the ones you move to your cloud or choose to delete.</string>
 </dict>
 </plist>

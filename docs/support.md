@@ -5,10 +5,10 @@ permalink: /support/
 
 # Spacekeeper support
 
-**Report a problem or ask a question:**
+**Report a problem or ask a question:** email **ioffload1204@gmail.com** or
 [open an issue on GitHub](https://github.com/etojesaandro/Spacekeeper/issues).
 Please tell which iPhone and iOS version you have, and what you expected to
-happen.
+happen. Do not post private photos, passwords, or OAuth tokens in an issue.
 
 ## Common questions
 
