@@ -1,22 +1,27 @@
-# Releasing SpaceViper from a Mac
+# Releasing SpaceViper
 
 The app's public name is **SpaceViper** and its Bundle ID is
-`ma.tiotech.spaceviper`. The repository, Xcode project and target keep the code
-name `Spacekeeper` (internal names only, invisible to users and Apple). On Google
+`ma.tiotech.spaceviper`. The repository, Xcode project and Swift package keep
+the code name `Spacekeeper` (the generated app target is `Spacekeeper-App`;
+all of these internal names are invisible to users and Apple). On Google
 Drive the app uses a folder named `SpaceViper` and automatically renames an
 earlier `Spacekeeper` folder on first Drive access (browsing or upload).
 
-SpaceViper is developed on Linux with xtool, but App Store builds are made
-with Xcode on a Mac. This guide takes a Mac from nothing to a TestFlight build
-and then to App Review. Plan about two hours the first time and fifteen minutes
-for later releases.
+SpaceViper is developed on Linux with xtool. Release builds are cut from a
+release branch created off `main` (currently `release/1.0.0` for version
+`1.0.0`). There are two ways to make a signed App Store build:
+
+- **GitHub Actions (no Mac needed)**: a `macos-26` runner with Xcode 26 builds
+  on every push to `main` and `release/**` (`iOS build check`, unsigned), and
+  uploads to TestFlight on demand (`TestFlight upload`, see section 8).
+- **A Mac with Xcode 26+**: steps 1–10 below.
 
 **Use the owner's Apple Developer account.** The bundle ID
 `ma.tiotech.spaceviper` belongs to whichever team registers it first, and the
 App Store shows that team as the seller. Signing with someone else's team
 claims the ID for them. To try the build before the owner's account is ready,
-change the bundle ID to something temporary such as
-`ma.tiotech.spaceviper.test` (step 4) and do not upload it.
+change `bundleID` in `xtool.yml` to something temporary such as
+`ma.tiotech.spaceviper.test` and do not upload it.
 
 ## 1. Prepare the Mac (once)
 
@@ -45,44 +50,55 @@ change the bundle ID to something temporary such as
 ```sh
 git clone https://github.com/etojesaandro/Spacekeeper.git
 cd Spacekeeper
+git checkout release/1.0.0
 ```
 
-For a later release, update instead: `cd Spacekeeper && git pull`.
+For a later release, fetch and check out the release branch instead:
+`git fetch origin && git checkout release/1.0.0`.
 
-## 3. Make the Xcode project
+## 3. Make and prepare the Xcode project
 
 ```sh
+brew install xtool-org/tap/xtool
 xtool dev generate-xcode-project
+python3 Scripts/prepare-xcode-project.py
 open xtool/Spacekeeper.xcworkspace
 ```
 
-The project is generated, not stored in the repository, so steps 4 and 5 are
-repeated each time it is generated.
+The project is generated and not stored in the repository, so after every
+`generate-xcode-project` run `python3 Scripts/prepare-xcode-project.py` again.
+The script applies the settings xtool's generator does not preserve:
 
-## 4. Set up the app target
+- Restores `CFBundleDisplayName` from the root `Info.plist` (`SpaceViper`) —
+  xtool otherwise overwrites it with the package name `Spacekeeper`.
+- Adds `AppResources/Assets.xcassets` to a Resources build phase and sets
+  `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`, so Xcode compiles `Assets.car`
+  and writes proper asset-catalog icon keys instead of the legacy loose PNG.
+- Writes a shared scheme named `Spacekeeper-App` for CLI and Organizer builds.
 
-In Xcode, select the **Spacekeeper** project in the left sidebar, then the
-**Spacekeeper** target.
+Optional flags: `--version X.Y.Z` and `--build-number N` set
+`CFBundleShortVersionString` and `CFBundleVersion` (defaults are `1.0.0` and
+`1` from xtool; raise the build number for every upload because App Store
+Connect refuses a build number it has already seen).
 
-**Signing & Capabilities**
+## 4. Set up signing (Mac GUI flow)
+
+The generator already sets Bundle ID `ma.tiotech.spaceviper`, iPhone-only
+(`TARGETED_DEVICE_FAMILY = 1`) and deployment target iOS 17.0. In Xcode select
+the **Spacekeeper** project in the left sidebar, then the **Spacekeeper-App**
+target, open **Signing & Capabilities**:
+
 - Tick **Automatically manage signing**.
 - **Team**: the owner's team.
-- **Bundle Identifier**: `ma.tiotech.spaceviper`.
 
-**General**
-- **Supported Destinations**: iPhone only; remove iPad and Mac if listed.
-- **Minimum Deployments**: iOS 17.0.
-- **Version**: `1.0.0`. **Build**: `1`, raised by one for every upload; App Store
-  Connect refuses a build number it has already seen.
+When archiving from CI or Terminal without opening Xcode, signing is handled
+by `xcodebuild` flags (section 8) instead of these GUI settings.
 
-## 5. Add the app icon
+## 5. Check the app icon (automated)
 
-1. In the left sidebar, right-click the **Spacekeeper** group and choose
-   **Add Files to "Spacekeeper"…**.
-2. Pick `AppResources/Assets.xcassets` from the repository folder. Leave
-   **Copy items if needed** off, and tick the **Spacekeeper** target.
-3. Back in **General › App Icons and Launch Screen**, set **App Icon** to
-   `AppIcon`.
+Nothing to add manually after running `prepare-xcode-project.py` in step 3.
+If you open **General › App Icons and Launch Screen**, **App Icons** shows
+`AppIcon` from `Assets.xcassets`.
 
 ## 6. Try it on an iPhone
 
@@ -186,14 +202,63 @@ different project.
    the owner's Apple ID, then **Apps › + › New App**.
 2. **Platform** iOS, **Name** SpaceViper (the name Spacekeeper is already taken),
    **Primary language** English (U.S.), **Bundle ID** `ma.tiotech.spaceviper`
-   (it appears after step 6 or step 8 has registered it), **SKU** `spaceviper-ios`,
-   **User access** Full. The icon label on the iPhone home screen is also
-   `SpaceViper` (`CFBundleDisplayName`).
+   (appears in the list once registered — either after signing a build in
+   step 6 / CI archive with automatic signing, or manually at
+   [developer.apple.com › Identifiers](https://developer.apple.com/account/resources/identifiers/list)
+   with type App IDs, explicit bundle ID `ma.tiotech.spaceviper`, no special
+   capabilities needed), **SKU** `spaceviper-ios`, **User access** Full. The
+   icon label on the iPhone home screen is `SpaceViper` (`CFBundleDisplayName`).
 
 ## 8. Upload a build
 
-1. Check **Xcode › About Xcode** is 26 or later and the project uses an iOS 26 SDK.
-   In Xcode's device menu choose **Any iOS Device (arm64)**.
+Do steps 7 and, for external testers, "Prepare the cloud OAuth apps" first.
+
+### Option A: TestFlight from GitHub Actions (no Mac)
+
+One-time setup:
+
+1. In App Store Connect (or developer.apple.com) under **Users and Access ›
+   Integrations › App Store Connect API**, create a Team Key with access
+   **Admin** or **App Manager** (needed for automatic signing to create the
+   distribution certificate and provisioning profile) and download the `.p8`
+   file. Record the **Issuer ID**, **Key ID**, and download button (`.p8` is
+   downloadable only once).
+2. Find your 10-character **Team ID** at
+   [developer.apple.com › Membership details](https://developer.apple.com/account#MembershipDetailsCard).
+3. In GitHub, open the repository **Settings › Secrets and variables › Actions
+   › New repository secret** and add four secrets. Never commit the `.p8` or
+   put it in chat or code:
+   - `APP_STORE_CONNECT_KEY_ID` — Key ID.
+   - `APP_STORE_CONNECT_ISSUER_ID` — Issuer ID (UUID).
+   - `APP_STORE_CONNECT_PRIVATE_KEY` — base64 of the `.p8` file (on Linux/Mac:
+     `base64 -w0 AuthKey_XXXX.p8` or `base64 -i AuthKey_XXXX.p8 | tr -d '\n'`).
+   - `APPLE_TEAM_ID` — owner's Team ID.
+
+Each upload:
+
+1. Merge release changes into `main` and into the release branch
+   `release/1.0.0` (or cut a new `release/X.Y.Z` from `main`).
+2. Open **Actions › TestFlight upload › Run workflow**, choose the release
+   branch (`release/1.0.0`), check **version** (`1.0.0`), leave **build number**
+   empty to generate a timestamp-based build number (unique on every run and
+   re-run; you can also type an explicit increasing number that is higher than
+   any build already uploaded for this version), and press **Run workflow**.
+3. The job runs `Scripts/prepare-xcode-project.py` (so `SpaceViper` display name
+   and asset-catalog `AppIcon` are set), archives with automatic signing on the
+   owner's team and uploads directly to App Store Connect. The `.p8` is written
+   to the runner's home folder during the job and deleted at the end.
+4. After 10–30 minutes the build appears in App Store Connect under
+   **TestFlight**. Export compliance is already answered by the app (it uses
+   only standard encryption).
+
+For an unsigned build check without Apple secrets, use **Actions › iOS build
+check** (also runs automatically on every push to `main` and `release/**`).
+
+### Option B: Upload from a Mac in Xcode
+
+1. Make sure steps 3 and 4 were done on the release branch. Check **Xcode › About
+   Xcode** is 26 or later and the project uses an iOS 26 SDK. In Xcode's device
+   menu choose **Any iOS Device (arm64)**.
 2. **Product › Archive**. When it finishes, the **Organizer** opens.
 3. Select the new archive and press **Validate App**. This catches most
    problems before Apple's review does. Fix anything it reports and archive
@@ -201,8 +266,7 @@ different project.
 4. Press **Distribute App › App Store Connect › Upload** and accept the
    defaults.
 5. After 10–30 minutes the build appears in App Store Connect under
-   **TestFlight**. Export compliance is already answered by the app (it uses
-   only standard encryption).
+   **TestFlight**.
 
 ## 9. Test with TestFlight
 

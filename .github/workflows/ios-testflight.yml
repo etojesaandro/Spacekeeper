@@ -1,0 +1,128 @@
+name: TestFlight upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Marketing version (CFBundleShortVersionString), e.g. 1.0.0
+        required: true
+        default: "1.0.0"
+        type: string
+      build_number:
+        description: Build number (CFBundleVersion). Leave empty for an automatic timestamp-based number.
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required secrets
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          PRIVATE_KEY_B64: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          missing=()
+          [ -z "$KEY_ID" ] && missing+=(APP_STORE_CONNECT_KEY_ID)
+          [ -z "$ISSUER_ID" ] && missing+=(APP_STORE_CONNECT_ISSUER_ID)
+          [ -z "$PRIVATE_KEY_B64" ] && missing+=(APP_STORE_CONNECT_PRIVATE_KEY)
+          [ -z "$TEAM_ID" ] && missing+=(APPLE_TEAM_ID)
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "Missing GitHub Actions secrets: ${missing[*]}" >&2
+            echo "See RELEASING.md section 'Upload to TestFlight from GitHub Actions'." >&2
+            exit 1
+          fi
+
+      - name: Prepare key and build number
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          PRIVATE_KEY_B64: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          BUILD_INPUT: ${{ inputs.build_number }}
+        run: |
+          mkdir -p "$HOME/private_keys"
+          key_path="$HOME/private_keys/AuthKey_${KEY_ID}.p8"
+          python3 -c 'import base64, os, sys; open(sys.argv[1], "wb").write(base64.b64decode(sys.argv[2]))' \
+            "$key_path" "$PRIVATE_KEY_B64"
+          chmod 600 "$key_path"
+          echo "ASC_KEY_PATH=$key_path" >> "$GITHUB_ENV"
+          echo "EFFECTIVE_BUILD=${BUILD_INPUT:-$(date +%s)}" >> "$GITHUB_ENV"
+
+      - name: Generate and prepare Xcode project
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+        run: |
+          xcodebuild -version
+          brew install xtool-org/tap/xtool
+          xtool --version
+          xtool dev generate-xcode-project
+          python3 Scripts/prepare-xcode-project.py \
+            --version "$VERSION_INPUT" \
+            --build-number "$EFFECTIVE_BUILD"
+
+      - name: Archive
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          xcodebuild \
+            -workspace xtool/Spacekeeper.xcworkspace \
+            -scheme Spacekeeper-App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/SpaceViper.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID" \
+            archive
+
+      - name: Export and upload to App Store Connect
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>destination</key>
+            <string>upload</string>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+            <key>teamID</key>
+            <string>${TEAM_ID}</string>
+            <key>manageAppVersionAndBuildNumber</key>
+            <false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild \
+            -exportArchive \
+            -archivePath "$RUNNER_TEMP/SpaceViper.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID"
+
+      - name: Remove private key
+        if: always()
+        run: |
+          if [ -n "${ASC_KEY_PATH:-}" ]; then rm -f "$ASC_KEY_PATH"; fi
