@@ -162,12 +162,11 @@ struct LibraryBrowser: View {
           ToolbarItemGroup(placement: .topBarTrailing) {
             arrangement
             if view == .all || period != .always {
-              Button {
+              Button("K&K") {
                 triage = reviewable
-              } label: {
-                Label("Keep or Kick", systemImage: "arrow.left.and.right")
               }
-              .labelStyle(.iconOnly)
+              .fontWeight(.medium)
+              .accessibilityLabel("Keep or Kick")
               .disabled(reviewable.isEmpty || preparing)
               Button("Select") {
                 selecting = true
