@@ -74,7 +74,8 @@ The script applies the settings xtool's generator does not preserve:
 - Adds `AppResources/Assets.xcassets` to a Resources build phase and sets
   `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`, so Xcode compiles `Assets.car`
   and writes proper asset-catalog icon keys instead of the legacy loose PNG.
-- Writes a shared scheme named `Spacekeeper-App` for CLI and Organizer builds.
+Xcode's built-in scheme for the `Spacekeeper-App` target works for CLI builds,
+Xcode Run and Product › Archive without extra files.
 
 Optional flags: `--version X.Y.Z` and `--build-number N` set
 `CFBundleShortVersionString` and `CFBundleVersion` (defaults are `1.0.0` and

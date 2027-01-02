@@ -26,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check Xcode and generate Xcode project
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
           xcodebuild -version
           brew install xtool-org/tap/xtool

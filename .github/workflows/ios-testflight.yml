@@ -58,6 +58,7 @@ jobs:
       - name: Generate and prepare Xcode project
         env:
           VERSION_INPUT: ${{ inputs.version }}
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
           xcodebuild -version
           brew install xtool-org/tap/xtool

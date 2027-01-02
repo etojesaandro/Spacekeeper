@@ -5,8 +5,7 @@ xtool dev generate-xcode-project rewrites xtool/.xtool-tmp on every run:
 it overwrites CFBundleDisplayName with the Swift package name and only copies
 iconPath as a loose PNG. This script restores the display name from the root
 Info.plist, adds AppResources/Assets.xcassets to a Resources build phase with
-ASSETCATALOG_COMPILER_APPICON_NAME, and writes a shared scheme so both
-xcodebuild CLI and Xcode's Organizer archive the exact same setup.
+ASSETCATALOG_COMPILER_APPICON_NAME. Xcode auto-creates the target scheme.
 """
 
 import argparse
@@ -28,14 +27,11 @@ def require_section(text: str, name: str) -> str:
     return match.group(1)
 
 
-def prepare_pbxproj(pbxproj_path: Path, target_name: str, asset_catalog: str, icon_name: str) -> str:
+def prepare_pbxproj(pbxproj_path: Path, target_name: str, asset_catalog: str, icon_name: str) -> None:
     text = pbxproj_path.read_text()
     rel_asset_path = f"../../{asset_catalog}"
     if rel_asset_path in text and "folder.assetcatalog" in text:
-        match = re.search(rf'("?[^\s"]+"?)\s*/\*\s*{re.escape(target_name)}\s*\*/\s*=\s*\{{\s*isa\s*=\s*PBXNativeTarget;', text)
-        if not match:
-            raise SystemExit(f"Target {target_name} not found in project.pbxproj")
-        return match.group(1).strip('"')
+        return
 
     native_section = require_section(text, "PBXNativeTarget")
     target_match = re.search(
@@ -45,7 +41,6 @@ def prepare_pbxproj(pbxproj_path: Path, target_name: str, asset_catalog: str, ic
     )
     if not target_match:
         raise SystemExit(f"Target {target_name} not found in PBXNativeTarget")
-    target_id = target_match.group(1).strip('"')
     target_body = target_match.group(0)
 
     resources_phase_id = new_id()
@@ -131,86 +126,6 @@ def prepare_pbxproj(pbxproj_path: Path, target_name: str, asset_catalog: str, ic
         raise SystemExit("Unbalanced braces or parentheses after editing project.pbxproj")
 
     pbxproj_path.write_text(text)
-    return target_id
-
-
-def write_scheme(project_path: Path, target_name: str, target_id: str) -> None:
-    project_file = project_path.name
-    app_name = f"{target_name}.app"
-    scheme_dir = project_path / "xcshareddata" / "xcschemes"
-    scheme_dir.mkdir(parents=True, exist_ok=True)
-    buildable = (
-        f'            BuildableIdentifier = "primary"\n'
-        f'            BlueprintIdentifier = "{target_id}"\n'
-        f'            BuildableName = "{app_name}"\n'
-        f'            BlueprintName = "{target_name}"\n'
-        f'            ReferencedContainer = "container:{project_file}"\n'
-    )
-    scheme = f"""<?xml version="1.0" encoding="UTF-8"?>
-<Scheme
-   LastUpgradeVersion = "2600"
-   version = "1.7">
-   <BuildAction
-      parallelizeBuildables = "YES"
-      buildImplicitDependencies = "YES"
-      buildArchitectures = "Automatic">
-      <BuildActionEntries>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-{buildable}            </BuildableReference>
-         </BuildActionEntry>
-      </BuildActionEntries>
-   </BuildAction>
-   <TestAction
-      buildConfiguration = "Debug"
-      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
-      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
-      <Testables />
-   </TestAction>
-   <LaunchAction
-      buildConfiguration = "Debug"
-      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
-      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      launchStyle = "0"
-      useCustomWorkingDirectory = "NO"
-      ignoresPersistentStateOnLaunch = "NO"
-      debugDocumentVersioning = "YES"
-      debugServiceExtension = "internal"
-      allowLocationSimulation = "YES">
-      <BuildableProductRunnable
-         runnableDebuggingMode = "0">
-         <BuildableReference
-{buildable}         </BuildableReference>
-      </BuildableProductRunnable>
-   </LaunchAction>
-   <ProfileAction
-      buildConfiguration = "Release"
-      shouldUseLaunchSchemeArgsEnv = "YES"
-      savedToolIdentifier = ""
-      useCustomWorkingDirectory = "NO"
-      debugDocumentVersioning = "YES">
-      <BuildableProductRunnable
-         runnableDebuggingMode = "0">
-         <BuildableReference
-{buildable}         </BuildableReference>
-      </BuildableProductRunnable>
-   </ProfileAction>
-   <AnalyzeAction
-      buildConfiguration = "Debug">
-   </AnalyzeAction>
-   <ArchiveAction
-      buildConfiguration = "Release"
-      revealArchiveInOrganizer = "YES">
-   </ArchiveAction>
-</Scheme>
-"""
-    (scheme_dir / f"{target_name}.xcscheme").write_text(scheme)
 
 
 def main() -> None:
@@ -259,8 +174,7 @@ def main() -> None:
     with plist_path.open("wb") as f:
         plistlib.dump(plist, f, fmt=plistlib.FMT_XML)
 
-    target_id = prepare_pbxproj(pbxproj_path, target_name, args.asset_catalog, args.icon_name)
-    write_scheme(project_path, target_name, target_id)
+    prepare_pbxproj(pbxproj_path, target_name, args.asset_catalog, args.icon_name)
     print(f"Prepared {project_path}: scheme {target_name}, display name {display_name}, icon {args.icon_name}")
 
 
