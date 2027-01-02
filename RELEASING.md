@@ -140,7 +140,8 @@ different project.
 4. In **Clients** create an OAuth client of type **iOS** with Bundle ID
    `ma.tiotech.spaceviper` (an iOS OAuth client is bound to one Bundle ID, so the
    old client for `com.saa.spacekeeper` cannot be reused). Put the new Client ID
-   into `client: ...` of `GoogleAccount` in `Sources/Spacekeeper/AppDelegate.swift`.
+   into `client: ...` of `GoogleAccount` in `Sources/Spacekeeper/AppDelegate.swift`
+   (currently `951050873125-oqlbsrpmfthdntiqjstseos8o9f2g3jb.apps.googleusercontent.com`).
    Return URL scheme `callbackURLScheme` in `AccountSheet.swift` derives from it
    automatically.
 5. In **Branding** set **App name** to **SpaceViper** (must match the `SpaceViper` heading on the homepage), upload the 120 x 120

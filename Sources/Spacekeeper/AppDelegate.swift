@@ -24,7 +24,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     let yandex = YandexAccount(token: KeychainToken(service: "Spacekeeper.YandexDisk"))
     let google = GoogleAccount(
       // The client ID names the app to Google; it is public, not a secret.
-      client: "951050873125-me2mos7fge65eqt1qr5q3vbv2pefjmhi.apps.googleusercontent.com",
+      client: "951050873125-oqlbsrpmfthdntiqjstseos8o9f2g3jb.apps.googleusercontent.com",
       refresh: KeychainToken(service: "Spacekeeper.GoogleDrive"),
       wire: PatientWire(session: URLSession(configuration: .default), say: { _ in })
     )
