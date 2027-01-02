@@ -15,7 +15,9 @@ on:
 
 jobs:
   windows:
-    runs-on: windows-latest
+    # VS 18 on windows-latest ships MSVC 14.52 STL requiring Clang 22+, which
+    # Swift 6.4's bundled Clang does not satisfy when building swift-crypto.
+    runs-on: windows-2022
     defaults:
       run:
         shell: pwsh
