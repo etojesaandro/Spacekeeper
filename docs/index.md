@@ -4,7 +4,7 @@ title: SpaceViper
 
 # SpaceViper
 
-<img src="https://spacekeeper.tiotech.ma/spacekeeper-icon.png" alt="SpaceViper app icon" width="96" height="96">
+<img src="https://spaceviper.tiotech.ma/spacekeeper-icon.png" alt="SpaceViper app icon" width="96" height="96">
 
 **SpaceViper — free up space on your iPhone without losing a single photo.**
 
@@ -46,7 +46,7 @@ photos and videos you select to your own Google Drive folder. SpaceViper does
 not generate or alter images or videos of people, does not create AI content,
 and does not use Google APIs for AI NCII (AI-generated non-consensual intimate
 imagery) or any other unlawful or non-consensual content. Misuse of the app for
-such content is strictly prohibited under our [Terms of Service](https://spacekeeper.tiotech.ma/terms/).
+such content is strictly prohibited under our [Terms of Service](https://spaceviper.tiotech.ma/terms/).
 
 ## Google Drive connection
 
@@ -58,7 +58,7 @@ and download files you choose to restore. It does not read or manage the rest
 of your Drive. Files go directly between your iPhone and Google; the developer
 does not receive them.
 
-[Privacy policy](https://spacekeeper.tiotech.ma/privacy/) ·
-[Terms of Service](https://spacekeeper.tiotech.ma/terms/) ·
-[Support](https://spacekeeper.tiotech.ma/support/) ·
+[Privacy policy](https://spaceviper.tiotech.ma/privacy/) ·
+[Terms of Service](https://spaceviper.tiotech.ma/terms/) ·
+[Support](https://spaceviper.tiotech.ma/support/) ·
 [Source code](https://github.com/etojesaandro/Spacekeeper) (MIT licence)

@@ -148,7 +148,7 @@ struct AccountSheet: View {
         Section {
           Link(
             "Privacy Policy",
-            destination: URL(string: "https://spacekeeper.tiotech.ma/privacy/")!
+            destination: URL(string: "https://spaceviper.tiotech.ma/privacy/")!
           )
         }
         if !problem.isEmpty {

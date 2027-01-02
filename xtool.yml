@@ -1,5 +1,5 @@
 version: 1
-bundleID: com.saa.spacekeeper
+bundleID: ma.tiotech.spaceviper
 infoPath: Info.plist
 # Drawn by AppResources/Icon/draw-icon.py.
 iconPath: AppResources/Icon/AppIcon.png

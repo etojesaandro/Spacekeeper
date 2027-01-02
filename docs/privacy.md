@@ -142,4 +142,4 @@ Privacy questions and deletion or access requests can be sent to
 **ioffload1204@gmail.com** (we respond within 30 days), or posted at
 [github.com/etojesaandro/Spacekeeper/issues](https://github.com/etojesaandro/Spacekeeper/issues).
 
-[Home](https://spacekeeper.tiotech.ma/) · [Terms of Service](https://spacekeeper.tiotech.ma/terms/) · [Support](https://spacekeeper.tiotech.ma/support/)
+[Home](https://spaceviper.tiotech.ma/) · [Terms of Service](https://spaceviper.tiotech.ma/terms/) · [Support](https://spaceviper.tiotech.ma/support/)

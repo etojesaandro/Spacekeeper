@@ -46,7 +46,7 @@ prohibited and violates these terms and Google's API Terms of Service.
 ## Data handling
 
 SpaceViper's handling of personal data and Google user data is described in the
-[Privacy Policy](https://spacekeeper.tiotech.ma/privacy/). SpaceViper complies
+[Privacy Policy](https://spaceviper.tiotech.ma/privacy/). SpaceViper complies
 with Google's API Services User Data Policy, including the Limited Use
 requirements.
 
@@ -64,6 +64,6 @@ If these terms change, the updated version will be published at this URL before
 the change takes effect in a released version. Questions about these terms can
 be sent to **ioffload1204@gmail.com**.
 
-[Home](https://spacekeeper.tiotech.ma/) ·
-[Privacy policy](https://spacekeeper.tiotech.ma/privacy/) ·
-[Support](https://spacekeeper.tiotech.ma/support/)
+[Home](https://spaceviper.tiotech.ma/) ·
+[Privacy policy](https://spaceviper.tiotech.ma/privacy/) ·
+[Support](https://spaceviper.tiotech.ma/support/)
