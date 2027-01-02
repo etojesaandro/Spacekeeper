@@ -1,2 +1,8 @@
 /* Made by Localization/strings.py from translations/en.json. */
 
+"Photo library" = "Photo library";
+"Pull to refresh on Library reuses saved sizes. Use full re-indexing only when sizes look wrong." = "Pull to refresh on Library reuses saved sizes. Use full re-indexing only when sizes look wrong.";
+"Re-index" = "Re-index";
+"Re-index library from scratch?" = "Re-index library from scratch?";
+"Re-index library from scratch…" = "Re-index library from scratch…";
+"Saved sizes will be measured again from scratch. This can take several minutes. Photos and cloud files are not changed." = "Saved sizes will be measured again from scratch. This can take several minutes. Photos and cloud files are not changed.";

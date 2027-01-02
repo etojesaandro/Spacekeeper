@@ -142,12 +142,17 @@
 "Other iPhones on the same cloud account get their own folders, so your files do not mix. Files already uploaded stay where they are." = "同一云账户上的其他 iPhone 会使用各自的文件夹，文件不会混在一起。已上传的文件仍保留在原处。";
 "Over the cable, to Windows, macOS or Linux, in folders by year and month." = "通过数据线备份到 Windows、macOS 或 Linux，按年和月分文件夹。";
 "Photo" = "照片";
+"Photo library" = "照片图库";
 "Photos" = "照片";
 "Photos can take back only photos and videos." = "“照片”只能取回照片和视频。";
 "Photos could not show this item." = "“照片”无法显示此项目。";
 "Preparing" = "正在准备";
 "Preparing for upload" = "正在准备上传";
 "Privacy Policy" = "隐私政策";
+"Pull to refresh on Library reuses saved sizes. Use full re-indexing only when sizes look wrong." = "在图库中下拉刷新会沿用已保存的大小。只有当大小看起来不正确时才需要完整重新索引。";
+"Re-index" = "重新索引";
+"Re-index library from scratch?" = "从头重新索引图库？";
+"Re-index library from scratch…" = "从头重新索引图库…";
 "Reading your library" = "正在读取图库";
 "Restore" = "恢复";
 "Restore Again" = "再次恢复";
@@ -155,6 +160,7 @@
 "Review a year, a month, or the whole library one item at a time. Swipe left to keep it, right to mark it for deletion. You review the whole choice before iOS deletes anything." = "逐个项目检查某一年、某一个月或整个图库。向左轻扫以保留，向右轻扫以标记删除。在 iOS 删除任何内容之前，你可以检查全部选择。";
 "Review choices" = "检查选择";
 "Safe on %@" = "已安全存于 %@";
+"Saved sizes will be measured again from scratch. This can take several minutes. Photos and cloud files are not changed." = "已保存的大小将被丢弃并重新测量每个文件，可能需要几分钟。你的照片和云端文件不会更改。";
 "Seems so" = "似乎是";
 "Select" = "选择";
 "Select All" = "全选";

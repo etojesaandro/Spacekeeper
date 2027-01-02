@@ -142,12 +142,17 @@
 "Other iPhones on the same cloud account get their own folders, so your files do not mix. Files already uploaded stay where they are." = "Otros iPhone en la misma cuenta de la nube tendrán sus propias carpetas, así tus archivos no se mezclan. Los archivos ya subidos permanecen donde están.";
 "Over the cable, to Windows, macOS or Linux, in folders by year and month." = "Por cable, a Windows, macOS o Linux, en carpetas por año y mes.";
 "Photo" = "Foto";
+"Photo library" = "Biblioteca de fotos";
 "Photos" = "Fotos";
 "Photos can take back only photos and videos." = "Fotos solo admite de vuelta fotos y vídeos.";
 "Photos could not show this item." = "Fotos no pudo mostrar este elemento.";
 "Preparing" = "Preparando";
 "Preparing for upload" = "Preparando la subida";
 "Privacy Policy" = "Política de privacidad";
+"Pull to refresh on Library reuses saved sizes. Use full re-indexing only when sizes look wrong." = "Deslizar la biblioteca hacia abajo usa los tamaños guardados. La reindexación completa solo hace falta si los tamaños parecen incorrectos.";
+"Re-index" = "Reindexar";
+"Re-index library from scratch?" = "¿Reindexar la biblioteca desde cero?";
+"Re-index library from scratch…" = "Reindexar biblioteca desde cero…";
 "Reading your library" = "Leyendo tu fototeca";
 "Restore" = "Recuperar";
 "Restore Again" = "Recuperar de nuevo";
@@ -155,6 +160,7 @@
 "Review a year, a month, or the whole library one item at a time. Swipe left to keep it, right to mark it for deletion. You review the whole choice before iOS deletes anything." = "Revisa un año, un mes o toda la fototeca, un elemento cada vez. Desliza a la izquierda para conservarlo y a la derecha para marcarlo para eliminar. Revisas toda la selección antes de que iOS elimine algo.";
 "Review choices" = "Revisar selección";
 "Safe on %@" = "A salvo en %@";
+"Saved sizes will be measured again from scratch. This can take several minutes. Photos and cloud files are not changed." = "Se descartarán los tamaños guardados y se medirá cada archivo de nuevo. Puede tardar varios minutos. Las fotos y los archivos en la nube no cambian.";
 "Seems so" = "Parece que sí";
 "Select" = "Seleccionar";
 "Select All" = "Seleccionar todo";

@@ -45,6 +45,7 @@ final class Survey {
   }
 
   private(set) var stage = Stage.waiting
+  private(set) var scanning = false
   private let photos: DevicePhotos
   private let remembered: RememberedItems
 
@@ -56,19 +57,19 @@ final class Survey {
     self.remembered = remembered
   }
 
-  /// Asks for access, reads the library and ranks it, reusing what is remembered.
-  ///
-  /// Whether an item's original is on the device can change without the
-  /// item itself changing, so remembered iCloud marks may be out of date
-  /// until `afresh()` reads everything again.
+  /// Reads the library reusing saved sizes of known items, keeping an already
+  /// shown list on screen. Does nothing when another reading is under way.
   func run() async {
     let remembered = self.remembered
-    await read(known: await Task.detached { remembered.items() }.value)
+    await read(
+      known: { await Task.detached { remembered.items() }.value },
+      showingProgress: false
+    )
   }
 
   /// Reads every item again, trusting nothing remembered.
   func afresh() async {
-    await read(known: [:])
+    await read(known: { [:] }, showingProgress: true)
   }
 
   /// Drops items that have left the library, without reading everything again.
@@ -114,18 +115,32 @@ final class Survey {
     )
   }
 
-  private func read(known: [String: MediaItem]) async {
+  private func read(
+    known load: @escaping @Sendable () async -> [String: MediaItem],
+    showingProgress: Bool
+  ) async {
+    // Checked and set before the first suspension point on MainActor, so two
+    // readings can never overlap and write over each other's stage or cache.
+    guard !scanning else { return }
+    scanning = true
+    defer { scanning = false }
+
     guard await photos.opened() else {
       stage = .refused
       return
     }
+    let known = await load()
     // Reading again keeps the period and the order the user has chosen.
     var period = Period.always
     var order = Order.biggest
+    var rankedBefore = false
     if case .ranked(let before) = stage {
       (period, order) = (before.period, before.order)
+      rankedBefore = true
     }
-    stage = .reading(done: 0, of: 0)
+    if showingProgress || !rankedBefore {
+      stage = .reading(done: 0, of: 0)
+    }
     let started = Date()
     let items = await photos.items(known: known) { done, of in
       Task { @MainActor in
@@ -139,10 +154,11 @@ final class Survey {
       "read \(items.count) items in \(seconds, format: .fixed(precision: 1)) s, \(same) remembered"
     )
     let remembered = self.remembered
-    Task.detached(priority: .utility) {
+    // Awaited so `scanning` stays set until the cache file holds these items.
+    _ = await Task.detached(priority: .utility) {
       // Failing to remember only makes the next reading slower.
       try? remembered.keep(items)
-    }
+    }.value
   }
 
   private func noted(done: Int, of: Int) {

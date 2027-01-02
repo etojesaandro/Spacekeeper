@@ -17,6 +17,9 @@ struct AccountSheet: View {
   @ViewState private var problem = ""
   @ViewState private var working = false
   @ViewState private var askingYandex = false
+  @ViewState private var askingRescan = false
+  private let rescan: (() -> Void)?
+  private let scanning: Bool
   @Environment(\.webAuthenticationSession) private var web
   @Environment(\.dismiss) private var dismiss
 
@@ -26,18 +29,24 @@ struct AccountSheet: View {
   ///   - google: The Google Drive account.
   ///   - signIn: Yandex's sign-in page.
   ///   - busy: Whether uploads are waiting, which keeps the chosen cloud from changing.
+  ///   - rescan: Starts a full library re-index, if offered from this sheet.
+  ///   - scanning: Whether a library scan is already under way.
   init(
     clouds: Clouds,
     yandex: YandexAccount,
     google: GoogleAccount,
     signIn: YandexSignIn,
-    busy: Bool
+    busy: Bool,
+    rescan: (() -> Void)? = nil,
+    scanning: Bool = false
   ) {
     self.clouds = clouds
     self.yandex = yandex
     self.google = google
     self.signIn = signIn
     self.busy = busy
+    self.rescan = rescan
+    self.scanning = scanning
     _connected = ViewState(
       initialValue: Set(clouds.all().filter { $0.signedIn() }.map { $0.key() })
     )
@@ -145,6 +154,22 @@ struct AccountSheet: View {
         } footer: {
           Text("SpaceViper sees only the files it puts in the SpaceViper folder of your Drive.")
         }
+        if rescan != nil {
+          Section {
+            Button {
+              askingRescan = true
+            } label: {
+              Label("Re-index library from scratch…", systemImage: "arrow.clockwise")
+            }
+            .disabled(working || scanning)
+          } header: {
+            Text("Photo library")
+          } footer: {
+            Text(
+              "Pull to refresh on Library reuses saved sizes. Use full re-indexing only when sizes look wrong."
+            )
+          }
+        }
         Section {
           Link(
             "Privacy Policy",
@@ -160,6 +185,19 @@ struct AccountSheet: View {
       }
       .navigationTitle("Clouds")
       .navigationBarTitleDisplayMode(.inline)
+      .alert("Re-index library from scratch?", isPresented: $askingRescan) {
+        if let rescan {
+          Button("Re-index", role: .destructive) {
+            dismiss()
+            rescan()
+          }
+        }
+        Button("Cancel", role: .cancel) {}
+      } message: {
+        Text(
+          "Saved sizes will be measured again from scratch. This can take several minutes. Photos and cloud files are not changed."
+        )
+      }
       .navigationDestination(isPresented: $askingYandex) {
         YandexPage(signIn: signIn) { outcome in
           arrived(outcome)

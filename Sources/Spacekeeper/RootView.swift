@@ -97,7 +97,13 @@ struct RootView: View {
         yandex: yandex,
         google: google,
         signIn: signIn,
-        busy: !uploads.queue.isEmpty
+        busy: !uploads.queue.isEmpty,
+        rescan: {
+          Task {
+            await survey.afresh()
+          }
+        },
+        scanning: survey.scanning
       )
     }
     .sheet(isPresented: $watching) {

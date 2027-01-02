@@ -78,7 +78,7 @@ struct LibraryTab: View {
             act: act
           )
           .refreshable {
-            await survey.afresh()
+            await survey.run()
           }
         }
       }

@@ -142,12 +142,17 @@
 "Other iPhones on the same cloud account get their own folders, so your files do not mix. Files already uploaded stay where they are." = "Altri iPhone sullo stesso account cloud avranno cartelle proprie, così i file non si mescolano. I file già caricati restano dove sono.";
 "Over the cable, to Windows, macOS or Linux, in folders by year and month." = "Via cavo, su Windows, macOS o Linux, in cartelle per anno e mese.";
 "Photo" = "Foto";
+"Photo library" = "Libreria foto";
 "Photos" = "Foto";
 "Photos can take back only photos and videos." = "Foto può riprendere solo foto e video.";
 "Photos could not show this item." = "Foto non è riuscita a mostrare questo elemento.";
 "Preparing" = "Preparazione";
 "Preparing for upload" = "Preparazione al caricamento";
 "Privacy Policy" = "Informativa sulla privacy";
+"Pull to refresh on Library reuses saved sizes. Use full re-indexing only when sizes look wrong." = "Scorrere la libreria verso il basso riusa le dimensioni salvate. La reindicizzazione completa serve solo se le dimensioni sembrano errate.";
+"Re-index" = "Reindicizza";
+"Re-index library from scratch?" = "Reindicizzare la libreria da zero?";
+"Re-index library from scratch…" = "Reindicizza libreria da zero…";
 "Reading your library" = "Lettura della libreria";
 "Restore" = "Recupera";
 "Restore Again" = "Recupera di nuovo";
@@ -155,6 +160,7 @@
 "Review a year, a month, or the whole library one item at a time. Swipe left to keep it, right to mark it for deletion. You review the whole choice before iOS deletes anything." = "Controlla un anno, un mese o tutta la libreria, un elemento alla volta. Scorri a sinistra per mantenere e a destra per contrassegnare per l’eliminazione. Controlli tutta la selezione prima che iOS elimini qualsiasi cosa.";
 "Review choices" = "Controlla selezione";
 "Safe on %@" = "Al sicuro su %@";
+"Saved sizes will be measured again from scratch. This can take several minutes. Photos and cloud files are not changed." = "Le dimensioni salvate verranno ignorate e ogni file verrà misurato di nuovo. Può richiedere alcuni minuti. Foto e file nel cloud non vengono modificati.";
 "Seems so" = "Sembra di sì";
 "Select" = "Seleziona";
 "Select All" = "Seleziona tutto";

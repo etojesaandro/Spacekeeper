@@ -34,6 +34,7 @@ struct DevicePhotos: Sendable {
 
   private func item(of asset: PHAsset, known: [String: MediaItem]) async -> MediaItem {
     if let before = known[asset.localIdentifier],
+      before.sizeKnown(),
       before.unchanged(since: asset.modificationDate ?? .distantPast)
     {
       return before
