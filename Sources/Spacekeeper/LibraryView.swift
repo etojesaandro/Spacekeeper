@@ -44,7 +44,7 @@ struct LibraryTab: View {
           ContentUnavailableView {
             Label("No access to Photos", systemImage: "lock.fill")
           } description: {
-            Text("Spacekeeper needs to see your photos to show which ones take the most space.")
+            Text("SpaceViper needs to see your photos to show which ones take the most space.")
           } actions: {
             Button("Open Settings") {
               if let settings = URL(string: UIApplication.openSettingsURLString) {
@@ -58,7 +58,7 @@ struct LibraryTab: View {
             Label("Reading your library", systemImage: "photo.stack")
           } description: {
             VStack(spacing: 12) {
-              Text("Spacekeeper is checking your photo and video sizes to find what takes the most space.")
+              Text("SpaceViper is checking your photo and video sizes to find what takes the most space.")
               ProgressView(value: Double(done), total: Double(max(of, 1)))
                 .frame(maxWidth: 240)
               Text("\(done.formatted()) of \(of.formatted())")

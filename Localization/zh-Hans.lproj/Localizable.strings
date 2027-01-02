@@ -80,7 +80,7 @@
 "Get Started" = "开始使用";
 "Getting ready" = "正在准备";
 "Google Drive" = "Google 云端硬盘";
-"Google did not allow lasting access. Remove Spacekeeper from your Google account's connected apps and try again." = "Google 未允许长期访问。请从 Google 账户的已关联应用中移除 Spacekeeper，然后重试。";
+"Google did not allow lasting access. Remove SpaceViper from your Google account's connected apps and try again." = "Google 未允许长期访问。请从 Google 账户的已关联应用中移除 SpaceViper，然后重试。";
 "Google returned to an unexpected address" = "Google 返回到了意外的地址";
 "Hello" = "你好";
 "How it works" = "使用方法";
@@ -180,11 +180,11 @@
 "Some sizes unknown" = "部分大小未知";
 "Sort and filter" = "排序和筛选";
 "Sort by size or by date with the button at the top right of the Library." = "用“图库”右上角的按钮按大小或日期排序。";
-"Spacekeeper asks to see your photos next. It reads them on this iPhone only." = "接下来 Spacekeeper 会请求访问你的照片。它只在这台 iPhone 上读取照片。";
-"Spacekeeper is checking your photo and video sizes to find what takes the most space." = "Spacekeeper 正在检查照片和视频的大小，以找出最占空间的项目。";
-"Spacekeeper needs to see your photos to show which ones take the most space." = "Spacekeeper 需要访问你的照片，才能显示哪些占用空间最多。";
-"Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive." = "Spacekeeper 只能看到它放入你云端硬盘 Spacekeeper 文件夹中的文件。";
-"Spacekeeper shows what takes the most room and keeps the originals safe elsewhere." = "Spacekeeper 显示最占空间的内容，并把原件安全地保存在别处。";
+"SpaceViper asks to see your photos next. It reads them on this iPhone only." = "接下来 SpaceViper 会请求访问你的照片。它只在这台 iPhone 上读取照片。";
+"SpaceViper is checking your photo and video sizes to find what takes the most space." = "SpaceViper 正在检查照片和视频的大小，以找出最占空间的项目。";
+"SpaceViper needs to see your photos to show which ones take the most space." = "SpaceViper 需要访问你的照片，才能显示哪些占用空间最多。";
+"SpaceViper sees only the files it puts in the SpaceViper folder of your Drive." = "SpaceViper 只能看到它放入你云端硬盘 SpaceViper 文件夹中的文件。";
+"SpaceViper shows what takes the most room and keeps the originals safe elsewhere." = "SpaceViper 显示最占空间的内容，并把原件安全地保存在别处。";
 "Start spacekeeper-backup on the computer" = "在电脑上启动 spacekeeper-backup";
 "Taken" = "拍摄于";
 "Tap Select, slide across pictures and tap Move. Each copy is checked before iOS asks to delete the original." = "轻点“选择”，在照片上滑动，然后轻点“移动”。每份副本都会先经过核对，iOS 才会请你删除原件。";

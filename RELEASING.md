@@ -1,6 +1,12 @@
-# Releasing Spacekeeper from a Mac
+# Releasing SpaceViper from a Mac
 
-Spacekeeper is developed on Linux with xtool, but App Store builds are made
+The app's public name is **SpaceViper**. The repository, Xcode project and target
+keep the code name `Spacekeeper`, and the Bundle ID stays `com.saa.spacekeeper`
+(already registered with Google Sign-In); only display names change. On Google
+Drive the app uses a folder named `SpaceViper` and automatically renames an
+earlier `Spacekeeper` folder on first Drive access (browsing or upload).
+
+SpaceViper is developed on Linux with xtool, but App Store builds are made
 with Xcode on a Mac. This guide takes a Mac from nothing to a TestFlight build
 and then to App Review. Plan about two hours the first time and fifteen minutes
 for later releases.
@@ -99,9 +105,12 @@ sign-ins on a device signed with the release bundle ID `com.saa.spacekeeper`.
    not **For API access or debugging**. The type cannot be changed later. If the
    current app has the API-only type, create a new user-authorization app; its
    app-folder will be separate from the old one.
-3. Name it **Spacekeeper**, set a monitored contact email, homepage
-   `https://spacekeeper.tiotech.ma/`, and a short description (keep the
-   description field filled; check its public card afterwards).
+3. Name it **SpaceViper** (for the existing app with ClientID
+   `390f25e234be4c8c8ee080c0eba7a3ae` simply edit its name — the ClientID and the
+   `app:/` folder stay the same), set a monitored contact email, homepage
+   `https://spacekeeper.tiotech.ma/`, upload the icon
+   (`AppStore/Spacekeeper-yandex-icon.png`), and fill a short description
+   (check its public card afterwards).
 4. Under app platforms choose **Web service** and set Redirect URI to
    `https://oauth.yandex.com/verification_code`.
 5. Grant only `cloud_api:disk.app_folder` (access to the application's folder).
@@ -132,7 +141,7 @@ different project.
    `com.saa.spacekeeper` and Client ID
    `951050873125-me2mos7fge65eqt1qr5q3vbv2pefjmhi.apps.googleusercontent.com`
    (or update `AppDelegate.swift` if a new client ID is used).
-5. In **Branding** set **App name** to **Spacekeeper**, upload the 120 x 120
+5. In **Branding** set **App name** to **SpaceViper** (must match the `SpaceViper` heading on the homepage), upload the 120 x 120
    app icon (`AppStore/Spacekeeper-google-icon-120.png`), choose a monitored User
    support email and developer contact email, and set:
    - App homepage: `https://spacekeeper.tiotech.ma/`
@@ -166,15 +175,17 @@ different project.
 8. Test on a fresh iPhone build signed with bundle ID `com.saa.spacekeeper` and a
    Google account not listed as a test user: sign in, deny once, retry, check
    refresh after an hour and after 8+ days, revoke Google access, and reconnect.
-   Sign out in Spacekeeper revokes the stored refresh token.
+   Sign out in SpaceViper revokes the stored refresh token.
 
 ## 7. Create the app in App Store Connect (once)
 
 1. Open [appstoreconnect.apple.com](https://appstoreconnect.apple.com) with
    the owner's Apple ID, then **Apps › + › New App**.
-2. **Platform** iOS, **Name** Spacekeeper, **Primary language** English (U.S.),
-   **Bundle ID** `com.saa.spacekeeper` (it appears after step 6 or step 8 has
-   registered it), **SKU** `spacekeeper-ios`, **User access** Full.
+2. **Platform** iOS, **Name** SpaceViper (the name Spacekeeper is already taken),
+   **Primary language** English (U.S.), **Bundle ID** `com.saa.spacekeeper`
+   (it appears after step 6 or step 8 has registered it), **SKU** `spaceviper-ios`,
+   **User access** Full. The icon label on the iPhone home screen is also
+   `SpaceViper` (`CFBundleDisplayName`).
 
 ## 8. Upload a build
 
@@ -221,20 +232,20 @@ If distributing in the European Union, complete and verify the **trader status**
 in App Store Connect before submitting.
 
 **App Review Information**: tick **Sign-in required** and give working test
-accounts for both Yandex and Google with a few photos in each Spacekeeper folder.
+accounts for both Yandex and Google with a few photos in each SpaceViper folder.
 Prepare them carefully:
 
 - They must sign in with email and password alone, without a push prompt or SMS
   code sent to your personal phone (check with an incognito browser session
   first).
-- Upload the seed photos into Google Drive **through Spacekeeper** under the test
+- Upload the seed photos into Google Drive **through SpaceViper** under the test
   Google account. With the `drive.file` scope Google Drive only shows files
   created by this OAuth app, so files dropped into the folder via Drive's web UI
   would not appear to the reviewer.
 
 Add a note such as:
 
-> Spacekeeper moves photos the user picks to the user's own Yandex Disk or
+> SpaceViper moves photos the user picks to the user's own Yandex Disk or
 > Google Drive and deletes them from the iPhone only after the copy is
 > verified; iOS asks to confirm every deletion. Sign in under the account
 > button at the top left. The Backup tab needs a computer running the

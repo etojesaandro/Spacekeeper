@@ -24,9 +24,12 @@ public struct GoogleDrive: Cloud, Depot, Archive {
     self.tree = tree
   }
 
-  /// Keeps the files in the folder "Spacekeeper" at the top of the user's Drive.
+  /// Keeps the files in the folder "SpaceViper" at the top of the user's Drive.
   public init(api: GoogleApi) {
-    self.init(api: api, tree: DriveTree(api: api, top: "Spacekeeper"))
+    self.init(
+      api: api,
+      tree: DriveTree(api: api, top: "SpaceViper", legacyTop: "Spacekeeper")
+    )
   }
 
   public func kept(_ file: URL, as name: String) async throws -> Fingerprint {
@@ -221,14 +224,17 @@ public actor DriveTree {
 
   private let api: GoogleApi
   private let top: String
+  private let legacyTop: String?
   private var known: [String: String] = [:]
 
   /// - Parameters:
   ///   - api: The Drive API of the user.
   ///   - top: Name of the folder at the top of the Drive that everything goes under.
-  public init(api: GoogleApi, top: String) {
+  ///   - legacyTop: Earlier name of the top folder; renamed to `top` when `top` is absent.
+  public init(api: GoogleApi, top: String, legacyTop: String? = nil) {
     self.api = api
     self.top = top
+    self.legacyTop = legacyTop
   }
 
   /// The identifier of the folder at the path below the top folder; "" is the top.
@@ -256,6 +262,8 @@ public actor DriveTree {
       ).files()
       if let id = found.first?.id {
         parent = id
+      } else if depth == 0, let id = try await adoptLegacy(in: parent) {
+        parent = id
       } else if making {
         parent = try await made(level, in: parent)
       } else {
@@ -264,6 +272,27 @@ public actor DriveTree {
       known[walked] = parent
     }
     return [parent]
+  }
+
+  private func adoptLegacy(in parent: String) async throws -> String? {
+    guard let legacyTop else { return nil }
+    let legacy = try await DriveListing(
+      api: api,
+      query: "name = '\(DriveQuote(legacyTop).value())' and '\(DriveQuote(parent).value())' "
+        + "in parents and mimeType = '\(Self.folderType)' and trashed = false",
+      fields: "id"
+    ).files()
+    guard let id = legacy.first?.id else { return nil }
+    let renamed = try await api.response(
+      method: "PATCH",
+      resource: "files/\(id)",
+      query: ["fields": "id"],
+      json: try JSONEncoder().encode(RenameFolder(name: top))
+    )
+    guard renamed.status == 200 else {
+      throw CloudRefusal(step: "Rename folder \(legacyTop)", response: renamed)
+    }
+    return id
   }
 
   private func made(_ name: String, in parent: String) async throws -> String {
@@ -404,6 +433,10 @@ private struct DrivePage: Decodable {
 private struct NewFile: Encodable {
   let name: String
   let parents: [String]
+}
+
+private struct RenameFolder: Encodable {
+  let name: String
 }
 
 private struct NewFolder: Encodable {

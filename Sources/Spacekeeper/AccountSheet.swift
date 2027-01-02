@@ -143,7 +143,7 @@ struct AccountSheet: View {
         } header: {
           Text(google.name())
         } footer: {
-          Text("Spacekeeper sees only the files it puts in the Spacekeeper folder of your Drive.")
+          Text("SpaceViper sees only the files it puts in the SpaceViper folder of your Drive.")
         }
         Section {
           Link(

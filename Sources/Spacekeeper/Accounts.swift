@@ -144,7 +144,7 @@ struct GoogleAccount: Account {
       if let known = trees[kept] {
         return known
       }
-      let fresh = DriveTree(api: api, top: "Spacekeeper")
+      let fresh = DriveTree(api: api, top: "SpaceViper", legacyTop: "Spacekeeper")
       trees = [kept: fresh]
       return fresh
     }
@@ -158,7 +158,7 @@ extension KeychainToken: Secret {}
 struct NoRefresh: LocalizedError {
   var errorDescription: String? {
     String(
-      localized: "Google did not allow lasting access. Remove Spacekeeper from your Google account's connected apps and try again."
+      localized: "Google did not allow lasting access. Remove SpaceViper from your Google account's connected apps and try again."
     )
   }
 }

@@ -52,7 +52,7 @@ final class FakeGoogle: @unchecked Sendable {
   }
 
   /// The paths of everything below the top folder named, folders ending with a slash.
-  func tree(under top: String = "Spacekeeper") -> [String] {
+  func tree(under top: String = "SpaceViper") -> [String] {
     lock.withLock {
       guard let root = entries.first(where: { $0.value.name == top && $0.value.parent == "root" })
       else {
@@ -74,10 +74,10 @@ final class FakeGoogle: @unchecked Sendable {
   }
 
   /// The entry at the path below the top folder.
-  func entry(_ path: String) -> [Entry] {
+  func entry(_ path: String, under top: String = "SpaceViper") -> [Entry] {
     lock.withLock {
       var parent =
-        entries.first { $0.value.name == "Spacekeeper" && $0.value.parent == "root" }?.key ?? ""
+        entries.first { $0.value.name == top && $0.value.parent == "root" }?.key ?? ""
       var found: [Entry] = []
       for level in path.split(separator: "/").map(String.init) {
         guard
@@ -93,11 +93,16 @@ final class FakeGoogle: @unchecked Sendable {
   }
 
   /// Puts a file into the Drive, as if someone had uploaded it before.
-  func put(_ path: String, _ data: Data, modified: String = "2024-05-06T07:08:09.000Z") {
+  func put(
+    _ path: String,
+    _ data: Data,
+    modified: String = "2024-05-06T07:08:09.000Z",
+    under top: String = "SpaceViper"
+  ) {
     let levels = path.split(separator: "/").map(String.init)
     lock.withLock {
       var parent = "root"
-      for (depth, level) in (["Spacekeeper"] + levels).enumerated() {
+      for (depth, level) in ([top] + levels).enumerated() {
         let last = depth == levels.count
         if !last,
           let id = entries.first(where: { $0.value.name == level && $0.value.parent == parent })?
@@ -172,7 +177,13 @@ final class FakeGoogle: @unchecked Sendable {
         guard entries[id] != nil else {
           return Response(status: 404, body: Data())
         }
-        entries[id]?.modified = json(request.body)["modifiedTime"] as? String ?? ""
+        let fields = json(request.body)
+        if let name = fields["name"] as? String {
+          entries[id]?.name = name
+        }
+        if let modified = fields["modifiedTime"] as? String {
+          entries[id]?.modified = modified
+        }
         return Response(status: 200, body: Data(#"{"id":"\#(id)"}"#.utf8))
       case "GET www.googleapis.com/drive/v3/files/\(id)" where query["alt"] == "media":
         guard let entry = entries[id] else {

@@ -93,7 +93,7 @@ struct Tour: View {
     case .promise:
       TourPage(
         title: "Free up space,\nkeep every photo",
-        text: "Spacekeeper shows what takes the most room and keeps the originals safe elsewhere."
+        text: "SpaceViper shows what takes the most room and keeps the originals safe elsewhere."
       ) {
         VStack(alignment: .leading, spacing: 22) {
           Point(symbol: "arrow.down.circle", title: "Biggest first",
@@ -156,7 +156,7 @@ struct Tour: View {
     case .photos:
       TourPage(
         title: "Your photos stay yours",
-        text: "Spacekeeper asks to see your photos next. It reads them on this iPhone only."
+        text: "SpaceViper asks to see your photos next. It reads them on this iPhone only."
       ) {
         Image(systemName: "lock.shield")
           .font(.system(size: 88, weight: .light))
@@ -290,7 +290,7 @@ private struct Hello: View {
       }
       .frame(height: 80)
       .accessibilityLabel(Text(verbatim: words[0]))
-      Text("Spacekeeper")
+      Text("SpaceViper")
         .font(.title3.weight(.semibold))
         .foregroundStyle(.secondary)
       Spacer()

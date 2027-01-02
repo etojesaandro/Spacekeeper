@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  What Spacekeeper tells Apple about privacy. It tracks nobody and collects
+  What SpaceViper tells Apple about privacy. It tracks nobody and collects
   nothing: photos are read on the iPhone and go only to the cloud or the
   computer the user picks. The APIs listed are those Apple asks a reason for.
 -->

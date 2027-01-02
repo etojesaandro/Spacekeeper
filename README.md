@@ -1,14 +1,16 @@
-# Spacekeeper
+# SpaceViper
+
+(Repository and code name: `Spacekeeper`)
 
 Free up space on your iPhone without losing a single photo.
 
-Spacekeeper lists every photo and video with its size, biggest first, and moves
+SpaceViper lists every photo and video with its size, biggest first, and moves
 the ones you choose to a place that keeps them: Yandex Disk, Google Drive, or
 a computer over the cable. An original leaves the iPhone only after its copy
 has been checked byte for byte, and iOS still asks before anything is deleted.
 
 Project page, privacy policy and support:
-[etojesaandro.github.io/Spacekeeper](https://etojesaandro.github.io/Spacekeeper/).
+[spacekeeper.tiotech.ma](https://spacekeeper.tiotech.ma/)
 
 ## What it does
 

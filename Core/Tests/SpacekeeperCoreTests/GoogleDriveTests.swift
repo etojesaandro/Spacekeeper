@@ -196,7 +196,25 @@ struct GoogleDriveTests {
     #expect(door.url.absoluteString.contains("upload_id="))
   }
 
-  @Test("keeps files of two iPhones in separate folders below Spacekeeper")
+  @Test("renames a Spacekeeper top folder to SpaceViper keeping its files")
+  func renamedTopFolder() async throws {
+    let google = FakeGoogle()
+    google.put("2024/05/a.HEIC", Data("hello".utf8), under: "Spacekeeper")
+
+    let may = try await drive(google).shelf("2024/05")
+    _ = try await drive(google).kept(try file("new"), as: "2025/01/b.HEIC")
+
+    #expect(may.originals().count == 1)
+    #expect(google.tree(under: "Spacekeeper").isEmpty)
+    #expect(
+      google.tree() == [
+        "2024/", "2024/05/", "2024/05/a.HEIC", "2025/", "2025/01/", "2025/01/b.HEIC",
+      ]
+    )
+    #expect(google.entry("2024/05/a.HEIC").first?.modified == "2024-05-06T07:08:09.000Z")
+  }
+
+  @Test("keeps files of two iPhones in separate folders below SpaceViper")
   func twoIPhones() async throws {
     let google = FakeGoogle()
     let source = try file("hello")

@@ -10,11 +10,11 @@ LIMITS = {"name": 30, "subtitle": 30, "promotional": 170, "keywords": 100, "desc
 L = {}
 
 L["en-US"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="Free space, keep every photo",
  promotional="See which photos and videos take the most room, then move them to Yandex Disk, Google Drive or your computer. Checked before anything is deleted.",
  keywords="storage,free up space,photo backup,video,cleaner,google drive,yandex disk,cloud,iphone",
- description="""Your iPhone is full, but every photo matters. Spacekeeper shows what takes the room and moves it somewhere safe, so you get the space back without losing a single memory.
+ description="""Your iPhone is full, but every photo matters. SpaceViper shows what takes the room and moves it somewhere safe, so you get the space back without losing a single memory.
 
 SEE WHAT TAKES THE ROOM
 • Local file sizes on photos and videos, biggest first
@@ -39,17 +39,17 @@ BACK UP TO A COMPUTER
 PRIVATE BY DESIGN
 • No account, no tracking, no analytics
 • Your photos go only to the cloud or computer you choose
-• On Google Drive, Spacekeeper sees only the files it puts there itself
+• On Google Drive, SpaceViper sees only the files it puts there itself
 • Open source
 
-Spacekeeper speaks English, Russian, Ukrainian, German, Spanish, French, Italian, Portuguese, Chinese and Japanese.""")
+SpaceViper speaks English, Russian, Ukrainian, German, Spanish, French, Italian, Portuguese, Chinese and Japanese.""")
 
 L["ru"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="Место есть, фото на месте",
  promotional="Узнайте, какие фото и видео занимают больше всего места, и перенесите их на Яндекс Диск, Google Диск или компьютер. С проверкой перед удалением.",
  keywords="память,освободить место,бэкап фото,видео,очистка,яндекс диск,google диск,облако,хранилище",
- description="""Память iPhone заполнена, но каждое фото важно. Spacekeeper показывает, что занимает место, и переносит это в надёжное хранилище — вы освобождаете место и не теряете ни одного воспоминания.
+ description="""Память iPhone заполнена, но каждое фото важно. SpaceViper показывает, что занимает место, и переносит это в надёжное хранилище — вы освобождаете место и не теряете ни одного воспоминания.
 
 ЧТО ЗАНИМАЕТ МЕСТО
 • Размеры локальных файлов фото и видео — сначала самые большие
@@ -74,17 +74,17 @@ L["ru"] = dict(
 КОНФИДЕНЦИАЛЬНОСТЬ
 • Без регистрации, без слежки и аналитики
 • Фото попадают только в выбранное вами облако или на ваш компьютер
-• На Google Диске Spacekeeper видит только свои файлы
+• На Google Диске SpaceViper видит только свои файлы
 • Открытый исходный код
 
-Spacekeeper говорит на русском, украинском, английском, немецком, испанском, французском, итальянском, португальском, китайском и японском.""")
+SpaceViper говорит на русском, украинском, английском, немецком, испанском, французском, итальянском, португальском, китайском и японском.""")
 
 L["uk"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="Місце є, фото на місці",
  promotional="Дізнайтеся, які фото й відео займають найбільше місця, і перенесіть їх на Google Диск, Яндекс Диск або комп’ютер. З перевіркою перед видаленням.",
  keywords="пам'ять,звільнити місце,резервна копія,фото,відео,очищення,google диск,хмара,сховище",
- description="""Пам’ять iPhone заповнена, але кожне фото важливе. Spacekeeper показує, що займає місце, і переносить це в надійне сховище — ви звільняєте місце й не втрачаєте жодного спогаду.
+ description="""Пам’ять iPhone заповнена, але кожне фото важливе. SpaceViper показує, що займає місце, і переносить це в надійне сховище — ви звільняєте місце й не втрачаєте жодного спогаду.
 
 • Розміри локальних файлів фото й відео, найбільші — спершу; за роками й місяцями
 • Перемістити, скопіювати або просто видалити — один об’єкт чи сотні одразу
@@ -98,11 +98,11 @@ L["uk"] = dict(
 • Без реєстрації, стеження й аналітики; відкритий код""")
 
 L["de-DE"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="Platz schaffen, Fotos behalten",
  promotional="Sieh, welche Fotos und Videos den meisten Platz belegen, und verschiebe sie zu Google Drive, Yandex Disk oder auf deinen Computer. Vor dem Löschen geprüft.",
  keywords="speicher,platz freigeben,foto backup,video,aufräumen,google drive,cloud,speicherplatz,iphone",
- description="""Dein iPhone ist voll, aber jedes Foto zählt. Spacekeeper zeigt, was den Platz belegt, und bringt es an einen sicheren Ort – so bekommst du Platz zurück, ohne eine einzige Erinnerung zu verlieren.
+ description="""Dein iPhone ist voll, aber jedes Foto zählt. SpaceViper zeigt, was den Platz belegt, und bringt es an einen sicheren Ort – so bekommst du Platz zurück, ohne eine einzige Erinnerung zu verlieren.
 
 • Lokale Dateigrößen von Fotos und Videos, die größten zuerst; nach Jahr und Monat
 • Verschieben, Kopieren oder nur Löschen – einzeln oder Hunderte auf einmal
@@ -116,11 +116,11 @@ L["de-DE"] = dict(
 • Kein Konto, kein Tracking, keine Analyse; Open Source""")
 
 L["es-ES"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="Libera espacio, guarda fotos",
  promotional="Descubre qué fotos y vídeos ocupan más y muévelos a Google Drive, Yandex Disk o tu ordenador. Se comprueban antes de eliminar nada.",
  keywords="almacenamiento,liberar espacio,copia de fotos,video,limpiar,google drive,nube,iphone",
- description="""Tu iPhone está lleno, pero cada foto importa. Spacekeeper muestra qué ocupa el espacio y lo lleva a un lugar seguro: recuperas espacio sin perder ningún recuerdo.
+ description="""Tu iPhone está lleno, pero cada foto importa. SpaceViper muestra qué ocupa el espacio y lo lleva a un lugar seguro: recuperas espacio sin perder ningún recuerdo.
 
 • Tamaños de los archivos locales de fotos y vídeos, los más grandes primero; por año y mes
 • Mover, Copiar o solo Eliminar: uno o cientos a la vez
@@ -134,11 +134,11 @@ L["es-ES"] = dict(
 • Sin cuenta, sin rastreo, sin analíticas; código abierto""")
 
 L["fr-FR"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="Libérez l’espace, gardez tout",
  promotional="Voyez quelles photos et vidéos prennent le plus de place et déplacez-les vers Google Drive, Yandex Disk ou votre ordinateur. Vérifié avant suppression.",
  keywords="stockage,libérer espace,sauvegarde photo,vidéo,nettoyage,google drive,cloud,iphone",
- description="""Votre iPhone est plein, mais chaque photo compte. Spacekeeper montre ce qui prend la place et le met à l’abri : vous récupérez de l’espace sans perdre un seul souvenir.
+ description="""Votre iPhone est plein, mais chaque photo compte. SpaceViper montre ce qui prend la place et le met à l’abri : vous récupérez de l’espace sans perdre un seul souvenir.
 
 • Tailles locales des fichiers de photos et vidéos, les plus grandes d’abord ; par année et par mois
 • Déplacer, Copier ou seulement Supprimer : un élément ou des centaines
@@ -152,11 +152,11 @@ L["fr-FR"] = dict(
 • Sans compte, sans pistage, sans statistiques ; open source""")
 
 L["it"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="Libera spazio, tieni ogni foto",
  promotional="Scopri quali foto e video occupano più spazio e spostali su Google Drive, Yandex Disk o sul computer. Controllati prima di eliminare.",
  keywords="memoria,liberare spazio,backup foto,video,pulizia,google drive,cloud,archivio,iphone",
- description="""Il tuo iPhone è pieno, ma ogni foto conta. Spacekeeper mostra cosa occupa spazio e lo mette al sicuro: recuperi spazio senza perdere un ricordo.
+ description="""Il tuo iPhone è pieno, ma ogni foto conta. SpaceViper mostra cosa occupa spazio e lo mette al sicuro: recuperi spazio senza perdere un ricordo.
 
 • Dimensioni locali dei file di foto e video, i più grandi prima; per anno e mese
 • Sposta, Copia o solo Elimina: uno o centinaia alla volta
@@ -170,11 +170,11 @@ L["it"] = dict(
 • Nessun account, nessun tracciamento, nessuna analisi; open source""")
 
 L["pt-BR"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="Libere espaço, guarde fotos",
  promotional="Veja quais fotos e vídeos ocupam mais espaço e mova-os para o Google Drive, Yandex Disk ou seu computador. Conferidos antes de apagar.",
  keywords="armazenamento,liberar espaço,backup de fotos,vídeo,limpeza,google drive,nuvem,iphone",
- description="""Seu iPhone está cheio, mas cada foto importa. O Spacekeeper mostra o que ocupa espaço e leva para um lugar seguro: você recupera espaço sem perder nenhuma lembrança.
+ description="""Seu iPhone está cheio, mas cada foto importa. O SpaceViper mostra o que ocupa espaço e leva para um lugar seguro: você recupera espaço sem perder nenhuma lembrança.
 
 • Tamanhos locais dos arquivos de fotos e vídeos, os maiores primeiro; por ano e mês
 • Mover, Copiar ou só Apagar: um item ou centenas de uma vez
@@ -188,11 +188,11 @@ L["pt-BR"] = dict(
 • Sem conta, sem rastreamento, sem análises; código aberto""")
 
 L["zh-Hans"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="释放空间，保留每张照片",
  promotional="查看哪些照片和视频最占空间，并将它们移到 Google 云端硬盘、Yandex Disk 或电脑。删除前先核对。",
  keywords="存储,释放空间,照片备份,视频,清理,云端硬盘,云,iPhone",
- description="""iPhone 存储已满，但每张照片都很重要。Spacekeeper 显示最占空间的内容，并把它们移到安全的地方——释放空间，不丢失任何回忆。
+ description="""iPhone 存储已满，但每张照片都很重要。SpaceViper 显示最占空间的内容，并把它们移到安全的地方——释放空间，不丢失任何回忆。
 
 • 本地照片和视频的文件大小，最大的排在最前；可按年或月查看
 • 移动、复制或仅删除：一项或上百项
@@ -206,11 +206,11 @@ L["zh-Hans"] = dict(
 • 无需账户，不追踪，不分析；开源""")
 
 L["ja"] = dict(
- name="Spacekeeper",
+ name="SpaceViper",
  subtitle="容量を空けて、写真は残す",
  promotional="容量を最も使っている写真とビデオを確認し、Google ドライブ、Yandex Disk、コンピュータへ移動。削除前に必ず照合します。",
  keywords="ストレージ,空き容量,写真バックアップ,ビデオ,整理,Googleドライブ,クラウド,iPhone",
- description="""iPhone の容量がいっぱい。でも、どの写真も大切です。Spacekeeper は容量を使っているものを表示し、安全な場所へ移します。思い出を失わずに空き容量を取り戻せます。
+ description="""iPhone の容量がいっぱい。でも、どの写真も大切です。SpaceViper は容量を使っているものを表示し、安全な場所へ移します。思い出を失わずに空き容量を取り戻せます。
 
 • ローカル写真とビデオのファイルサイズを大きい順に表示。年別・月別にも
 • 移動、コピー、削除のみ。1 項目でも数百項目でも
